@@ -512,6 +512,103 @@
                             @endif
                         </section>
 
+                        {{-- Card 2: Application Guidance & Tips --}}
+                        <section class="sidebar-info-card">
+                            <div class="sidebar-card-header">
+                                <span class="sidebar-card-icon" aria-hidden="true">💡</span>
+                                <h3>Application Tips</h3>
+                            </div>
+                            <ul class="sidebar-tips-list">
+                                <li>
+                                    <span class="tip-icon">1</span>
+                                    <div>
+                                        <strong>Highlight key skills</strong>
+                                        <p>Mention relevant tools, technologies, or past projects matching the requirements in your cover letter.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="tip-icon">2</span>
+                                    <div>
+                                        <strong>Resume automatically included</strong>
+                                        <p>Your uploaded profile resume is automatically delivered with this submission for review.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="tip-icon">3</span>
+                                    <div>
+                                        <strong>Fast review window</strong>
+                                        <p>Hiring managers typically evaluate new applicant submissions within 2 to 3 business days.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+
+                        {{-- Card 3: Hiring Process Timeline --}}
+                        <section class="sidebar-info-card">
+                            <div class="sidebar-card-header">
+                                <span class="sidebar-card-icon" aria-hidden="true">⚡</span>
+                                <h3>Hiring Process</h3>
+                            </div>
+                            <div class="hiring-timeline-list">
+                                <div class="timeline-step">
+                                    <span class="timeline-dot" aria-hidden="true"></span>
+                                    <strong>1. Application Submitted</strong>
+                                    <span>Profile & resume sent to hiring team</span>
+                                </div>
+                                <div class="timeline-step">
+                                    <span class="timeline-dot" aria-hidden="true"></span>
+                                    <strong>2. Initial Review</strong>
+                                    <span>Qualifications & background screening</span>
+                                </div>
+                                <div class="timeline-step">
+                                    <span class="timeline-dot" aria-hidden="true"></span>
+                                    <strong>3. Interview & Discussion</strong>
+                                    <span>Technical evaluation & culture fit</span>
+                                </div>
+                                <div class="timeline-step">
+                                    <span class="timeline-dot" aria-hidden="true"></span>
+                                    <strong>4. Offer & Onboarding</strong>
+                                    <span>Candidate selection & joining details</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        {{-- Card 4: Similar Opportunities --}}
+                        @if (isset($similarJobs) && $similarJobs->isNotEmpty())
+                            <section class="sidebar-info-card">
+                                <div class="sidebar-card-header">
+                                    <span class="sidebar-card-icon" aria-hidden="true">🔍</span>
+                                    <h3>Similar Openings</h3>
+                                </div>
+                                <div class="similar-jobs-list">
+                                    @foreach ($similarJobs as $similar)
+                                        <a href="{{ route('jobs.show', $similar) }}" class="similar-job-item">
+                                            <strong class="similar-title">{{ $similar->title }}</strong>
+                                            <span class="similar-company">{{ $similar->company_name }}</span>
+                                            <div class="similar-meta-row">
+                                                @if ($similar->salary_min || $similar->salary_max)
+                                                    <span class="similar-salary-pill">NPR {{ number_format((float)($similar->salary_min ?? 0)) }}+</span>
+                                                @endif
+                                                <span class="similar-type-pill">{{ $similar->job_type }}</span>
+                                                @if ($similar->location)
+                                                    <span class="similar-loc-pill">· {{ Str::limit($similar->location, 16) }}</span>
+                                                @endif
+                                            </div>
+                                        </a>
+                                    @endforeach
+                                </div>
+                            </section>
+                        @endif
+
+                        {{-- Card 5: Trust, Safety & Explore --}}
+                        <div class="sidebar-trust-box">
+                            <span class="trust-icon" aria-hidden="true">🛡️</span>
+                            <div>
+                                <strong>JobConnect Trust & Safety</strong>
+                                <p>This role is posted directly by {{ $job->company_name }}. Never share payment or bank info for job applications.</p>
+                            </div>
+                        </div>
+
                         <div class="sidebar-secondary-links">
                             <a class="editorial-opportunities-link" href="{{ route('jobs.index') }}">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
