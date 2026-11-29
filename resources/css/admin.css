@@ -7858,7 +7858,7 @@ html[data-theme="dark"] .admin-employer-avatar {
 
 @media (max-width: 768px) {
     .admin-top-header {
-        --admin-mobile-header-height: 80px;
+        --admin-mobile-header-height: 56px;
     }
 
     .admin-mobile-menu-backdrop {
