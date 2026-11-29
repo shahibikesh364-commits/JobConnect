@@ -12,7 +12,7 @@
     --text: #172033;
     --text-secondary: #64748b;
     --border: #e2e8f0;
-    --background: #F3F6FA;
+    --background: #f3f6fa;
     --surface: #ffffff;
     --success: #15803d;
     --success-bg: #f0fdf4;
@@ -325,7 +325,7 @@ textarea:focus-visible {
     color: var(--text-secondary);
     font-size: 10px;
     font-weight: 650;
-    letter-spacing: .04em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
 }
 
@@ -848,7 +848,9 @@ textarea:focus-visible {
     text-decoration: none;
 }
 
-.company-profile-link:hover { text-decoration: underline; }
+.company-profile-link:hover {
+    text-decoration: underline;
+}
 
 .application-tips-heading {
     display: flex;
@@ -1039,7 +1041,9 @@ textarea:focus-visible {
 ========================================= */
 
 @media (max-width: 760px) {
-    .job-show-shell { display: block; }
+    .job-show-shell {
+        display: block;
+    }
     .details-layout {
         grid-template-columns: minmax(0, 1fr);
         align-items: start;
@@ -1175,7 +1179,9 @@ textarea:focus-visible {
         gap: 15px;
     }
 
-    .details-sidebar { grid-template-columns: minmax(0, 1fr); }
+    .details-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+    }
 
     .content-card,
     .sidebar-card {
@@ -1262,9 +1268,10 @@ textarea:focus-visible {
 
 .job-show-main .details-container {
     width: 100%;
-    max-width: 1180px;
-    padding: 24px 20px 60px;
-    margin: 0 auto;
+    max-width: none;
+    padding: 24px clamp(20px, 3.2vw, 48px) 60px;
+    margin: 0;
+    box-sizing: border-box;
 }
 
 /* Breadcrumb */
@@ -1300,10 +1307,10 @@ textarea:focus-visible {
 /* Hero Card */
 .job-show-main .editorial-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 360px);
     align-items: center;
-    gap: 28px;
-    padding: 28px 32px;
+    gap: 32px;
+    padding: 30px clamp(24px, 3vw, 40px);
     margin-bottom: 24px;
     background: #ffffff;
     border: 1px solid #e2e8f0;
@@ -1634,9 +1641,9 @@ textarea:focus-visible {
 /* Two-column layout */
 .job-show-main .editorial-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 330px;
+    grid-template-columns: minmax(0, 1fr) 360px;
     align-items: start;
-    gap: 24px;
+    gap: 28px;
 }
 
 .job-show-main .editorial-content {
@@ -1870,7 +1877,9 @@ textarea:focus-visible {
     line-height: 1.6;
     resize: vertical;
     outline: none;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
 }
 
 .job-show-main .editorial-form textarea:focus {
@@ -2299,7 +2308,10 @@ html[data-theme="dark"] .job-show-main .checklist-bullet {
     color: #60a5fa;
 }
 
-html[data-theme="dark"] .job-show-main .job-prose-checklist.is-requirements .checklist-bullet {
+html[data-theme="dark"]
+    .job-show-main
+    .job-prose-checklist.is-requirements
+    .checklist-bullet {
     background: rgba(16, 185, 129, 0.2);
     color: #34d399;
 }
