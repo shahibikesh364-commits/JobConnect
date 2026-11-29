@@ -54,9 +54,11 @@ class SavedJobController extends Controller
         $query = $ownedSavedJobs()
             ->join('job_listings', 'job_listings.id', '=', 'saved_jobs.job_listing_id')
             ->select('saved_jobs.*')
-            ->with(['job' => fn($jobQuery) => $jobQuery->withExists([
-                'applications as applied_by_user' => fn(Builder $applicationQuery) => $applicationQuery->where('user_id', $user->id),
-            ])]);
+            ->with(['job' => fn($jobQuery) => $jobQuery
+                ->with('employer.employerSetting')
+                ->withExists([
+                    'applications as applied_by_user' => fn(Builder $applicationQuery) => $applicationQuery->where('user_id', $user->id),
+                ])]);
 
         if ($search !== '') {
             $query->where(function (Builder $query) use ($search) {
