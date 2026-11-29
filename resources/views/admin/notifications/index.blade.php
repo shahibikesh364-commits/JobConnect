@@ -5,8 +5,13 @@
 @section('content')
     <div class="admin-notice-center">
         <header class="admin-notice-header">
-            <div>
-                <p class="admin-notice-eyebrow">SYSTEM ACTIVITY</p>
+            <div class="admin-notice-heading-copy">
+                <div class="admin-notice-eyebrow-line">
+                    <p class="admin-notice-eyebrow">SYSTEM ACTIVITY</p>
+                    <a class="admin-notice-refresh" href="{{ request()->fullUrl() }}" aria-label="Refresh notifications" title="Refresh notifications">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg>
+                    </a>
+                </div>
                 <h1>Notifications</h1>
                 <p>Review account, application, message, and platform activity.</p>
             </div>
@@ -18,9 +23,6 @@
                         <button class="admin-notice-button is-primary" type="submit">Mark all as read</button>
                     </form>
                 @endif
-                <a class="admin-notice-refresh" href="{{ request()->fullUrl() }}" aria-label="Refresh notifications" title="Refresh notifications">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg>
-                </a>
             </div>
         </header>
 
