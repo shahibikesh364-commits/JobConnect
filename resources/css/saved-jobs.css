@@ -1076,3 +1076,38 @@ html[data-theme="dark"] .saved-hero h2 {
     .saved-hero h2 { font-size: clamp(32px, 8vw, 38px); }
     .saved-hero-subtitle { font-size: 14px; }
 }
+
+/* Keep saved listings visually aligned with Find Jobs cards. */
+.saved-jobs-page .saved-job-card {
+    min-height: 0;
+    padding: 20px;
+    border-color: #e8e5f1;
+    border-radius: 15px;
+    box-shadow: 0 4px 16px rgba(37, 30, 75, .045);
+}
+.saved-jobs-page .saved-job-card:hover {
+    border-color: #d8d2ef;
+    box-shadow: 0 12px 28px rgba(47, 37, 98, .09);
+}
+.saved-jobs-page .saved-job-card .card-title-block h2 {
+    margin: 0;
+    color: #202a3e;
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -.02em;
+}
+.saved-jobs-page .saved-job-card .card-title-block h2 a { color: inherit; text-decoration: none; }
+.saved-jobs-page .saved-job-card .card-title-block h2 a:hover { color: var(--saved-primary); }
+.saved-jobs-page .saved-job-card .saved-job-badges { margin: 10px 0 0; }
+.saved-jobs-page .saved-job-card .saved-share-button { width: 36px; height: 36px; flex: 0 0 36px; }
+.saved-jobs-page .saved-job-card .job-description-block { margin-bottom: 12px; }
+.saved-jobs-page .saved-job-card .card-meta { justify-content: flex-start; }
+.saved-jobs-page .saved-job-card .saved-job-actions { display: flex; }
+.saved-jobs-page .saved-job-card .saved-remove-form { margin-top: 11px; }
+.saved-jobs-page .saved-job-card .deadline-fact .deadline-no-date { color: var(--saved-muted); font-weight: 550; }
+.saved-jobs-page .saved-job-card .deadline-fact .deadline-closing,
+.saved-jobs-page .saved-job-card .deadline-fact .deadline-closing small { color: #a45c00; }
+.saved-jobs-page .saved-job-card .deadline-fact .deadline-expired,
+.saved-jobs-page .saved-job-card .deadline-fact .deadline-expired small { color: #b42318; }
+.saved-jobs-page .saved-job-card .deadline-fact strong small { display: block; margin-top: 2px; font-size: 10px; font-weight: 550; }
+html[data-theme="dark"] .saved-jobs-page .saved-job-card .card-title-block h2 { color: var(--saved-ink); }
