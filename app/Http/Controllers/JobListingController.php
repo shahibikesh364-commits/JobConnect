@@ -6,6 +6,7 @@ use App\Models\JobListing;
 use App\Models\JobListingView;
 use App\Models\EmployerSetting;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -92,7 +93,15 @@ class JobListingController extends Controller
         $deadlinePassed = $job->application_deadline?->lt(today()) ?? false;
         $acceptingApplications = $job->status === 'open' && !$deadlinePassed;
         $companySettings = EmployerSetting::query()->where('employer_id', $job->employer_id)->first();
+        $logoPath = $companySettings?->company_logo;
+        $companyLogoUrl = $logoPath && Storage::disk('public')->exists($logoPath)
+            ? Storage::disk('public')->url($logoPath)
+            : null;
         $companyProfileVisible = $companySettings?->public_profile ?? true;
+        $viewer = $request->user();
+        $isSaved = $viewer?->isJobSeeker()
+            ? $viewer->savedJobs()->where('job_listing_id', $job->id)->exists()
+            : false;
         $hasApplied = Auth::check()
             && $job->applications()
             ->where('user_id', Auth::id())
@@ -122,6 +131,8 @@ class JobListingController extends Controller
             'deadlinePassed',
             'acceptingApplications',
             'companySettings',
+            'companyLogoUrl',
+            'isSaved',
             'companyProfileVisible',
         ));
     }
