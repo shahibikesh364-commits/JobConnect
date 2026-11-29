@@ -250,6 +250,20 @@
 .company-card-footer > span { color: #8993a3; font-size: 11px; white-space: nowrap; }
 .company-card-footer a { color: #5147d9; font-size: 12px; font-weight: 750; text-decoration: none; white-space: nowrap; }
 .company-card-footer a:hover { text-decoration: underline; }
+.company-card { min-height: 390px; padding: 19px; border-radius: 15px; box-shadow: 0 3px 14px rgba(34,39,88,.035); }
+.company-card:hover { box-shadow: 0 12px 28px rgba(34,39,88,.1); }
+.company-monogram { overflow: hidden; }
+.company-monogram img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.company-card h3 { margin-top: 16px; font-size: 19px; }
+.company-card-caption { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-height: 18px; line-height: 1.45; }
+.company-card-roles { margin-top: 17px; }
+.company-card-roles a { min-height: 55px; padding: 8px 0; }
+.company-opening-copy { display: grid; min-width: 0; gap: 4px; }
+.company-opening-copy strong { overflow: hidden; color: #39445a; font-size: 13px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.company-opening-copy small { overflow: hidden; color: #8993a3; font-size: 10px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+.company-opening-arrow { align-self: center; }
+html[data-theme="dark"] .company-opening-copy strong { color: #dbe1ec; }
+html[data-theme="dark"] .company-opening-copy small { color: #a4aec0; }
 .companies-empty-state { display: grid; justify-items: center; padding: 54px 20px; border: 1px dashed #dfe2ed; border-radius: 12px; background: #fafaff; text-align: center; }
 .companies-empty-state > span { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 12px; background: #efefff; color: #5147d9; font-size: 23px; }
 .companies-empty-state h3 { margin: 13px 0 4px; color: #20283a; font-size: 15px; }
