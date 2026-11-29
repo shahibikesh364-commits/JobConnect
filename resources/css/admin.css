@@ -7954,4 +7954,8 @@ html[data-theme="dark"] .panel-badge.green {
     color: #8fe0bb;
 }
 
+#jobs-listings-top {
+    scroll-margin-top: 160px;
+}
+
 
