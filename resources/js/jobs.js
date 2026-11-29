@@ -1,4 +1,4 @@
-async function loadJobs(url, updateHistory = true) {
+async function loadJobs(url, updateHistory = true, scrollToListings = false) {
     const currentResults = document.querySelector("#job-results");
 
     if (!currentResults) return;
@@ -27,6 +27,13 @@ async function loadJobs(url, updateHistory = true) {
         }
 
         currentResults.replaceWith(newResults);
+
+        if (scrollToListings) {
+            newResults.querySelector(".job-grid")?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+            });
+        }
 
         // Update the job count in the topbar
         const newSummary = newDocument.querySelector(".opportunity-summary");
@@ -68,7 +75,7 @@ document.addEventListener("click", (event) => {
     if (!link) return;
 
     event.preventDefault();
-    loadJobs(link.href);
+    loadJobs(link.href, true, Boolean(link.closest(".pagination-bar")));
 });
 
 // Browser Back and Forward
