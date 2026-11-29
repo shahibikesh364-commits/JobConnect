@@ -162,7 +162,14 @@
                                 <div class="companies-grid">
 
                                     @foreach ($companies as $company)
-                                        @php($roles = $companyJobs->get($company->company_name, collect()))
+                                        @php
+                                            $roles = $companyJobs->get($company->company_name, collect());
+                                            $companyLocations = $roles->pluck('location')->filter()->unique()->values();
+                                            $logoPath = $roles->first()?->employer?->employerSetting?->company_logo;
+                                            $logoUrl = $logoPath && \Illuminate\Support\Facades\Storage::disk('public')->exists($logoPath)
+                                                ? \Illuminate\Support\Facades\Storage::disk('public')->url($logoPath)
+                                                : null;
+                                        @endphp
 
                                         <article class="company-card">
 
@@ -170,7 +177,11 @@
 
                                                 <span
                                                     class="company-monogram tone-{{ crc32($company->company_name) % 6 }}">
-                                                    {{ strtoupper(substr($company->company_name, 0, 1)) }}
+                                                    @if ($logoUrl)
+                                                        <img src="{{ $logoUrl }}" alt="">
+                                                    @else
+                                                        {{ strtoupper(substr($company->company_name, 0, 1)) }}
+                                                    @endif
                                                 </span>
 
                                                 <span class="company-openings-pill">
@@ -184,7 +195,11 @@
                                             <h3>{{ $company->company_name }}</h3>
 
                                             <p class="company-card-caption">
-                                                Actively looking for new talent
+                                                Hiring now
+                                                @if ($companyLocations->isNotEmpty())
+                                                    <span aria-hidden="true">·</span>
+                                                    {{ $companyLocations->take(2)->join(', ') }}{{ $companyLocations->count() > 2 ? ' +' . ($companyLocations->count() - 2) . ' more' : '' }}
+                                                @endif
                                             </p>
 
                                             <div class="company-card-roles">
@@ -195,8 +210,20 @@
 
                                                 @foreach ($roles->take(3) as $role)
                                                     <a href="{{ route('jobs.show', $role) }}">
-                                                        <span>{{ $role->title }}</span>
-                                                        <span aria-hidden="true">↗</span>
+                                                        <span class="company-opening-copy">
+                                                            <strong>{{ $role->title }}</strong>
+                                                            <small>
+                                                                {{ $role->location ?: 'Location not listed' }}
+                                                                @if ($role->job_type)
+                                                                    <span aria-hidden="true">·</span> {{ $role->job_type }}
+                                                                @endif
+                                                                @if ($role->salary_min !== null || $role->salary_max !== null)
+                                                                    <span aria-hidden="true">·</span>
+                                                                    NPR {{ $role->salary_min !== null ? number_format((float) $role->salary_min) : '—' }}–{{ $role->salary_max !== null ? number_format((float) $role->salary_max) : '—' }}
+                                                                @endif
+                                                            </small>
+                                                        </span>
+                                                        <span class="company-opening-arrow" aria-hidden="true">↗</span>
                                                     </a>
                                                 @endforeach
 
@@ -209,10 +236,12 @@
                                                     {{ \Illuminate\Support\Carbon::parse($company->latest_posted)->diffForHumans() }}
                                                 </span>
 
+                                                @if ($roles->isNotEmpty())
                                                 <a href="{{ route('job-seeker.companies.show', $roles->first()->employer_id) }}">
                                                     View company profile
                                                     <span aria-hidden="true">→</span>
                                                 </a>
+                                                @endif
 
                                             </div>
 
