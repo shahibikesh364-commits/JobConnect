@@ -18,8 +18,9 @@
                         <button class="admin-notice-button is-primary" type="submit">Mark all as read</button>
                     </form>
                 @endif
-                <a class="admin-notice-button" href="{{ request()->fullUrl() }}" aria-label="Refresh notifications">Refresh</a>
-                <a class="admin-notice-button is-back" href="{{ route('admin.dashboard') }}">Back to dashboard</a>
+                <a class="admin-notice-refresh" href="{{ request()->fullUrl() }}" aria-label="Refresh notifications" title="Refresh notifications">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg>
+                </a>
             </div>
         </header>
 
