@@ -6415,6 +6415,9 @@ html:not([data-theme="dark"]) .admin-user-profile {
 
 html:not([data-theme="dark"]) .admin-user-name { color: #fff; }
 html:not([data-theme="dark"]) .admin-user-title { color: #d0d5df; }
+html:not([data-theme="dark"]) .admin-account-menu .admin-user-profile > svg {
+    color: #fff;
+}
 
 html:not([data-theme="dark"]) .admin-content h1,
 html:not([data-theme="dark"]) .admin-content h2,
