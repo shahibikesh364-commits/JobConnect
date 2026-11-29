@@ -647,7 +647,7 @@ applicationDeadlineInput?.addEventListener("focus", () => {
         });
     };
 
-    const loadJobs = async (url, updateHistory = true) => {
+    const loadJobs = async (url, updateHistory = true, scrollToTop = false) => {
         activeController?.abort();
         activeController = new AbortController();
 
@@ -685,6 +685,13 @@ applicationDeadlineInput?.addEventListener("focus", () => {
 
             if (updateHistory) {
                 window.history.pushState({}, "", url);
+            }
+
+            if (scrollToTop) {
+                document.querySelector("#jobs-listings-top")?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                });
             }
         } catch (error) {
             if (error.name !== "AbortError") {
@@ -789,7 +796,7 @@ applicationDeadlineInput?.addEventListener("focus", () => {
         if (!link) return;
 
         event.preventDefault();
-        loadJobs(link.href);
+        loadJobs(link.href, true, true);
     });
 
     // 4. Job action forms (Save status / Delete) via AJAX
