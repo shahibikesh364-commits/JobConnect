@@ -2,7 +2,7 @@
 @section('title', 'Manage Job Listings')
 @section('page_title', 'Job listings')
 @section('content')
-    <section class="jobs-hero">
+    <section class="jobs-hero" id="jobs-listings-top">
         <div>
             <p class="section-kicker">LISTING OPERATIONS</p>
             <h2>Manage job listings</h2>
