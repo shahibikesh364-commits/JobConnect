@@ -142,7 +142,7 @@
                                     </div>
                                 </div>
 
-                                <div class="job-information">
+                                <div class="job-information{{ $job->application_deadline ? ' has-deadline' : '' }}">
                                     <span class="job-fact location-fact">
                                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.25"/></svg>
                                         <span class="job-fact-copy"><small>Location</small><strong>{{ $job->location }}</strong></span>
@@ -157,6 +157,12 @@
                                             @endif
                                         </strong></span>
                                     </span>
+                                    @if ($job->application_deadline)
+                                        <span class="job-fact deadline-fact">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3.5 9.5h17m-12 4h2m3 0h2m-7 3h2"/></svg>
+                                            <span class="job-fact-copy"><small>Application deadline</small><strong>{{ $job->application_deadline->format('M j, Y') }}</strong></span>
+                                        </span>
+                                    @endif
                                     @if ($job->job_type !== 'Remote')
                                         <span class="job-fact type-fact">
                                             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="2"/><path d="M8 6V4.5h8V6m-12.5 5h17M10 11v2h4v-2"/></svg>
@@ -172,7 +178,7 @@
                                 </div>
 
                                 <div class="job-description-block">
-                                    <p class="job-description">{{ \Illuminate\Support\Str::limit($job->description ?? '', 160) }}</p>
+                                    <p class="job-description">{{ \Illuminate\Support\Str::limit(\Illuminate\Support\Str::of($job->description ?? '')->replaceMatches('/(\*\*|__|~~|`)/', '')->toString(), 160) }}</p>
                                     @if (\Illuminate\Support\Str::length($job->description ?? '') > 160)
                                         <a class="read-more-link" href="{{ route('jobs.show', $job) }}">Read more</a>
                                     @endif
