@@ -33,6 +33,10 @@ class NotificationController extends Controller
 
     public function index(Request $request): View
     {
+        if ($request->user()->isAdmin()) {
+            return $this->adminIndex($request);
+        }
+
         $filter = $request->validate([
             'filter' => ['nullable', 'in:all,unread'],
         ])['filter'] ?? 'all';
@@ -50,6 +54,73 @@ class NotificationController extends Controller
             'totalCount' => $request->user()->notifications()->count(),
             'unreadCount' => $request->user()->unreadNotifications()->count(),
             'filter' => $filter,
+        ]);
+    }
+
+    private function adminIndex(Request $request): View
+    {
+        $filters = $request->validate([
+            'filter' => ['nullable', 'in:all,unread,applications,messages,jobs,system'],
+            'search' => ['nullable', 'string', 'max:100'],
+            'from' => ['nullable', 'date'],
+            'to' => ['nullable', 'date', 'after_or_equal:from'],
+        ]);
+
+        $filter = $filters['filter'] ?? 'all';
+        $search = trim($filters['search'] ?? '');
+        $baseQuery = $request->user()->notifications();
+        $query = (clone $baseQuery)->latest();
+
+        $applyCategory = static function ($query, string $category): void {
+            match ($category) {
+                'unread' => $query->whereNull('read_at'),
+                'applications' => $query->whereNotNull('data->application_id'),
+                'messages' => $query->whereNotNull('data->conversation_id'),
+                'jobs' => $query->whereNotNull('data->job_id')
+                    ->whereNull('data->application_id')
+                    ->whereNull('data->conversation_id'),
+                'system' => $query->whereNull('data->application_id')
+                    ->whereNull('data->conversation_id')
+                    ->whereNull('data->job_id'),
+                default => null,
+            };
+        };
+
+        $applyCategory($query, $filter);
+
+        if ($search !== '') {
+            $query->where(function ($searchQuery) use ($search) {
+                $searchQuery->where('data->title', 'like', '%' . $search . '%')
+                    ->orWhere('data->message', 'like', '%' . $search . '%');
+            });
+        }
+
+        if (!empty($filters['from'])) {
+            $query->whereDate('created_at', '>=', $filters['from']);
+        }
+
+        if (!empty($filters['to'])) {
+            $query->whereDate('created_at', '<=', $filters['to']);
+        }
+
+        $categoryCounts = [];
+        foreach (['all', 'unread', 'applications', 'messages', 'jobs', 'system'] as $category) {
+            $countQuery = clone $baseQuery;
+            $applyCategory($countQuery, $category);
+            $categoryCounts[$category] = $countQuery->count();
+        }
+
+        return view('admin.notifications.index', [
+            'notifications' => $query->paginate(20)->withQueryString(),
+            'totalCount' => $baseQuery->count(),
+            'unreadCount' => $request->user()->unreadNotifications()->count(),
+            'todayCount' => (clone $baseQuery)->whereDate('created_at', today())->count(),
+            'latestActivity' => (clone $baseQuery)->latest('created_at')->value('created_at'),
+            'filter' => $filter,
+            'search' => $search,
+            'from' => $filters['from'] ?? '',
+            'to' => $filters['to'] ?? '',
+            'categoryCounts' => $categoryCounts,
         ]);
     }
 
