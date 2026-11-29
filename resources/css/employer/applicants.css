@@ -693,6 +693,461 @@ html[data-theme="dark"] body.employer-workspace .applicant-select {
    RESPONSIVE DESIGN
    ========================================================================== */
 
+/* Zone 2: Qualifications & Candidate Profile (used on job-specific applicants view) */
+.applicant-col-qualifications {
+    min-width: 0;
+}
+
+.qualifications-card-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.candidate-headline-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.35;
+}
+
+.candidate-headline-icon {
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.candidate-headline-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.candidate-meta-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.candidate-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.candidate-badge.experience {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #dbeafe;
+}
+
+.candidate-badge.job-type {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+.candidate-badge.skill {
+    background: #fdf4ff;
+    color: #86198f;
+    border: 1px solid #f5d0fe;
+}
+
+.candidate-badge.skill-more {
+    background: #f8fafc;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    font-size: 10px;
+}
+
+.candidate-resume-and-date {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+    padding-top: 6px;
+    border-top: 1px solid #edf2f7;
+}
+
+.candidate-resume-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    max-width: 220px;
+}
+
+.candidate-resume-btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.candidate-resume-btn:hover {
+    background: #d1fae5;
+    border-color: #6ee7b7;
+    color: #065f46;
+}
+
+.candidate-resume-btn .ext-arrow {
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+.no-resume-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #94a3b8;
+    font-size: 11px;
+    font-style: italic;
+}
+
+.candidate-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 3px 0 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.candidate-contact-item svg {
+    color: #94a3b8;
+    flex-shrink: 0;
+}
+
+/* Clickable Stats Pill for Job Applicants Page */
+.stat-clickable {
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease !important;
+}
+
+.stat-clickable:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.stat-clickable.is-active {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2), 0 4px 12px rgba(0, 0, 0, 0.06);
+    background: #f8faff;
+}
+
+/* Job Applicants Query Toolbar */
+.job-applicants-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.job-applicants-search-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    max-width: 440px;
+}
+
+.job-applicants-search-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.job-applicants-search-field svg {
+    position: absolute;
+    left: 12px;
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.job-applicants-search-field input {
+    width: 100%;
+    height: 38px;
+    padding: 0 32px 0 36px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.job-applicants-search-field input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.job-applicants-clear-btn {
+    position: absolute;
+    right: 10px;
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #64748b;
+    font-size: 11px;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.job-applicants-clear-btn:hover {
+    background: #cbd5e1;
+    color: #0f172a;
+}
+
+.job-applicants-search-submit {
+    height: 38px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 999px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.job-applicants-search-submit:hover {
+    background: #1d4ed8;
+}
+
+.job-applicants-filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.job-filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.job-filter-pill:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+.job-filter-pill.is-active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.job-filter-pill.is-active .pill-count {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+.job-filter-pill .pill-count {
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* Drawer enhancements */
+.drawer-summary-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.drawer-links-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.drawer-links-label {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.drawer-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid #e2e8f0;
+    transition: all 0.15s ease;
+}
+
+.drawer-social-link:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.drawer-experience-section {
+    margin-top: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.drawer-experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.drawer-experience-item {
+    font-size: 12px;
+    color: #334155;
+}
+
+.drawer-experience-item strong {
+    color: #0f172a;
+}
+
+.drawer-experience-item .exp-dates {
+    color: #94a3b8;
+    margin-left: 4px;
+}
+
+/* Dark mode extras */
+html[data-theme="dark"] body.employer-workspace .qualifications-card-inner {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+html[data-theme="dark"] body.employer-workspace .candidate-headline-line {
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] body.employer-workspace .candidate-badge.experience {
+    background: rgba(37, 99, 235, 0.15);
+    color: #60a5fa;
+    border-color: rgba(37, 99, 235, 0.3);
+}
+
+html[data-theme="dark"] body.employer-workspace .candidate-badge.job-type {
+    background: #1e293b;
+    color: #cbd5e1;
+    border-color: #334155;
+}
+
+html[data-theme="dark"] body.employer-workspace .candidate-badge.skill {
+    background: rgba(168, 85, 247, 0.15);
+    color: #c084fc;
+    border-color: rgba(168, 85, 247, 0.3);
+}
+
+html[data-theme="dark"] body.employer-workspace .candidate-resume-btn {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+html[data-theme="dark"] body.employer-workspace .candidate-resume-and-date {
+    border-top-color: #334155;
+}
+
+html[data-theme="dark"] body.employer-workspace .stat-clickable.is-active {
+    background: #1e293b;
+    border-color: #3b82f6 !important;
+}
+
+html[data-theme="dark"] body.employer-workspace .job-applicants-search-field input {
+    background: #0f172a;
+    border-color: #334155;
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] body.employer-workspace .job-filter-pill {
+    background: #1e293b;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] body.employer-workspace .job-filter-pill:hover {
+    background: #334155;
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] body.employer-workspace .job-filter-pill.is-active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] body.employer-workspace .drawer-social-link {
+    background: #1e293b;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] body.employer-workspace .drawer-experience-item {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] body.employer-workspace .drawer-experience-item strong {
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] body.employer-workspace .drawer-links-line,
+html[data-theme="dark"] body.employer-workspace .drawer-experience-section {
+    border-bottom-color: #334155;
+}
+
 @media (max-width: 1100px) {
     .applicant-card-grid {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
