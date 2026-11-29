@@ -34,7 +34,9 @@ class JobListingController extends Controller
         $jobType = $validated['job_type'] ?? '';
         $sort = $validated['sort'] ?? 'newest';
 
-        $jobs = JobListing::where('status', 'open')
+        $jobs = JobListing::with(['employer.employerSetting'])
+            ->withCount('applications')
+            ->where('status', 'open')
 
             // Search job title, company, description, or location.
             ->when($search !== '', function ($query) use ($search) {
