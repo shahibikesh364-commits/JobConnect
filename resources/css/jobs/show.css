@@ -2014,11 +2014,13 @@ textarea:focus-visible {
 /* Sidebar Styling */
 .job-show-main .editorial-sidebar {
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 .job-show-main .summary-panel {
-    position: sticky;
-    top: 24px;
+    position: relative;
     padding: 22px;
     border: 1px solid #e2e8f0;
     border-radius: 16px;
@@ -2226,6 +2228,243 @@ textarea:focus-visible {
     color: #2563eb;
 }
 
+/* Sidebar Additional Cards */
+.job-show-main .sidebar-info-card {
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.job-show-main .sidebar-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.job-show-main .sidebar-card-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+}
+
+.job-show-main .sidebar-card-icon {
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* Sidebar Application Tips */
+.job-show-main .sidebar-tips-list {
+    list-style: none !important;
+    list-style-type: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.job-show-main .sidebar-tips-list li {
+    list-style: none !important;
+    list-style-type: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.job-show-main .tip-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 1px;
+}
+
+.job-show-main .sidebar-tips-list strong {
+    display: block;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 2px;
+}
+
+.job-show-main .sidebar-tips-list p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+/* Hiring Process Timeline */
+.job-show-main .hiring-timeline-list {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding-left: 18px;
+}
+
+.job-show-main .hiring-timeline-list::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 6px;
+    bottom: 18px;
+    width: 2px;
+    background: #e2e8f0;
+}
+
+.job-show-main .timeline-step {
+    position: relative;
+    padding-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.job-show-main .timeline-step:last-child {
+    padding-bottom: 0;
+}
+
+.job-show-main .timeline-dot {
+    position: absolute;
+    left: -18px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #2563eb;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px #2563eb;
+}
+
+.job-show-main .timeline-step strong {
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.job-show-main .timeline-step span {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Similar Openings */
+.job-show-main .similar-jobs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.job-show-main .similar-job-item {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.job-show-main .similar-job-item:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+.job-show-main .similar-title {
+    display: block;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.job-show-main .similar-company {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.job-show-main .similar-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.job-show-main .similar-salary-pill {
+    font-size: 10px;
+    font-weight: 600;
+    color: #047857;
+    background: #ecfdf5;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.job-show-main .similar-type-pill {
+    font-size: 10px;
+    color: #475569;
+    background: #e2e8f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.job-show-main .similar-loc-pill {
+    font-size: 10px;
+    color: #64748b;
+}
+
+/* Trust & Safety Box */
+.job-show-main .sidebar-trust-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+}
+
+.job-show-main .trust-icon {
+    font-size: 18px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.job-show-main .sidebar-trust-box strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 2px;
+}
+
+.job-show-main .sidebar-trust-box p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #64748b;
+}
+
 /* ==========================================================================
    DARK MODE
    ========================================================================== */
@@ -2233,7 +2472,8 @@ textarea:focus-visible {
 html[data-theme="dark"] .job-show-main .editorial-hero,
 html[data-theme="dark"] .job-show-main .job-quick-facts-card,
 html[data-theme="dark"] .job-show-main .job-detail-card,
-html[data-theme="dark"] .job-show-main .summary-panel {
+html[data-theme="dark"] .job-show-main .summary-panel,
+html[data-theme="dark"] .job-show-main .sidebar-info-card {
     background: #1e293b;
     border-color: #334155;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
@@ -2299,7 +2539,52 @@ html[data-theme="dark"] .job-show-main .editorial-save-button.is-saved {
 
 html[data-theme="dark"] .job-show-main .job-card-heading,
 html[data-theme="dark"] .job-show-main .summary-row,
-html[data-theme="dark"] .job-show-main .summary-company {
+html[data-theme="dark"] .job-show-main .summary-company,
+html[data-theme="dark"] .job-show-main .sidebar-card-header {
+    border-color: #334155;
+}
+
+html[data-theme="dark"] .job-show-main .sidebar-card-header h3,
+html[data-theme="dark"] .job-show-main .sidebar-tips-list strong,
+html[data-theme="dark"] .job-show-main .timeline-step strong,
+html[data-theme="dark"] .job-show-main .similar-title,
+html[data-theme="dark"] .job-show-main .sidebar-trust-box strong {
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .job-show-main .sidebar-tips-list p,
+html[data-theme="dark"] .job-show-main .timeline-step span,
+html[data-theme="dark"] .job-show-main .similar-company,
+html[data-theme="dark"] .job-show-main .similar-loc-pill,
+html[data-theme="dark"] .job-show-main .sidebar-trust-box p {
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .job-show-main .tip-icon {
+    background: rgba(37, 99, 235, 0.2);
+    color: #60a5fa;
+}
+
+html[data-theme="dark"] .job-show-main .hiring-timeline-list::before {
+    background: #334155;
+}
+
+html[data-theme="dark"] .job-show-main .timeline-dot {
+    border-color: #1e293b;
+}
+
+html[data-theme="dark"] .job-show-main .similar-job-item {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+html[data-theme="dark"] .job-show-main .similar-job-item:hover {
+    background: #1e293b;
+    border-color: #475569;
+}
+
+html[data-theme="dark"] .job-show-main .sidebar-trust-box {
+    background: rgba(15, 23, 42, 0.5);
     border-color: #334155;
 }
 
