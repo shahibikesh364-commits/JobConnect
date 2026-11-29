@@ -78,7 +78,7 @@ window.addEventListener("popstate", () => {
 
 /* Save and unsave jobs without reloading */
 document.addEventListener("submit", async function (event) {
-    const form = event.target.closest(".job-card .card-actions form");
+    const form = event.target.closest(".job-card .bookmark-form");
 
     if (!form) return;
 
@@ -87,8 +87,6 @@ document.addEventListener("submit", async function (event) {
     const button = form.querySelector(".save-job-button");
 
     if (!button) return;
-
-    const originalText = button.textContent.trim();
 
     button.disabled = true;
 
@@ -110,20 +108,19 @@ document.addEventListener("submit", async function (event) {
         }
 
         if (data.saved) {
-            button.textContent = "★ Saved";
             button.classList.add("is-saved");
             button.setAttribute("aria-pressed", "true");
             button.setAttribute("aria-label", "Unsave job");
+            button.setAttribute("title", "Remove saved job");
         } else {
-            button.textContent = "☆ Save Job";
             button.classList.remove("is-saved");
             button.setAttribute("aria-pressed", "false");
             button.setAttribute("aria-label", "Save job");
+            button.setAttribute("title", "Save job");
         }
     } catch (error) {
         console.error("Save job error:", error);
         window.alert(error.message || "Something went wrong.");
-        button.textContent = originalText;
     } finally {
         button.disabled = false;
     }
