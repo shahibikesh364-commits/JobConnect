@@ -72,8 +72,8 @@ class JobListingController extends Controller
 
         $savedJobIds = Auth::check()
             ? \App\Models\SavedJob::where('user_id', Auth::id())
-            ->pluck('job_listing_id')
-            ->toArray()
+                ->pluck('job_listing_id')
+                ->toArray()
             : [];
 
 
@@ -104,8 +104,8 @@ class JobListingController extends Controller
             : false;
         $hasApplied = Auth::check()
             && $job->applications()
-            ->where('user_id', Auth::id())
-            ->exists();
+                ->where('user_id', Auth::id())
+                ->exists();
 
         $isOwner = Auth::check()
             && (int) $job->employer_id === Auth::user()->employerWorkspaceId();
