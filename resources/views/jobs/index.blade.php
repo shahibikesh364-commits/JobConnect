@@ -111,15 +111,23 @@
                     <section class="job-grid" aria-label="Open jobs">
                         @forelse ($jobs as $job)
                             @php
-                                $avatarColors = ['#dbeafe', '#ede9fe', '#ecfccb', '#cffafe', '#fee2e2', '#ffedd5'];
-
-                                $avatarColor = $avatarColors[$loop->index % count($avatarColors)];
+                                $logoPath = $job->employer?->employerSetting?->company_logo;
+                                $logoUrl = $logoPath && \Illuminate\Support\Facades\Storage::disk('public')->exists($logoPath)
+                                    ? \Illuminate\Support\Facades\Storage::disk('public')->url($logoPath)
+                                    : null;
+                                $canApply = $job->status === 'open' && !($job->application_deadline?->lt(today()) ?? false);
+                                $isRemote = $job->job_type === 'Remote'
+                                    || str_contains(strtolower($job->location ?? ''), 'remote');
+                                $isSaved = in_array($job->id, $savedJobIds);
                             @endphp
-
                             <article class="job-card">
                                 <div class="card-heading">
-                                    <span class="company-avatar" style="--avatar-color: {{ $avatarColor }}">
-                                        {{ strtoupper(substr($job->company_name ?? 'J', 0, 1)) }}
+                                    <span class="company-avatar" aria-hidden="true">
+                                        @if ($logoUrl)
+                                            <img src="{{ $logoUrl }}" alt="">
+                                        @else
+                                            {{ strtoupper(substr($job->company_name ?: 'J', 0, 1)) }}
+                                        @endif
                                     </span>
 
                                     <div class="card-title-block">
@@ -127,72 +135,86 @@
                                         <p class="company-name">{{ $job->company_name }}</p>
                                     </div>
 
-                                    <span class="job-status">Open</span>
+                                    <div class="card-heading-actions">
+                                        <span class="job-status {{ $canApply ? 'is-open' : 'is-closed' }}">
+                                            {{ $canApply ? 'Open' : 'Closed' }}
+                                        </span>
+                                    </div>
                                 </div>
 
-                                <div class="job-tags">
-                                    <span>
-                                        {{ $job->job_type === 'Remote' || str_contains(strtolower($job->location ?? ''), 'remote') ? 'Remote' : 'On-Site' }}
-                                    </span>
-
-                                    <span class="type-tag">{{ $job->job_type }}</span>
-                                    <span class="open-tag">Open</span>
+                                <div class="job-information">
+                                    <div class="job-information-row">
+                                        <span class="job-fact location-fact">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.25"/></svg>
+                                            <span class="job-fact-copy"><small>Location</small><strong>{{ $job->location }}</strong></span>
+                                        </span>
+                                        <span class="job-fact salary-fact">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m4-14.5c-.7-1-2-1.5-4-1.5-2.2 0-3.5 1.1-3.5 2.7 0 4.4 7.5 1.8 7.5 6.3 0 1.9-1.6 3-4 3-1.8 0-3.5-.7-4.5-1.9"/></svg>
+                                            <span class="job-fact-copy"><small>Salary range</small><strong>
+                                                @if ($job->salary_min !== null || $job->salary_max !== null)
+                                                    NPR {{ $job->salary_min !== null ? number_format((float) $job->salary_min) : '—' }} – {{ $job->salary_max !== null ? number_format((float) $job->salary_max) : '—' }} <small>/ month</small>
+                                                @else
+                                                    Not specified
+                                                @endif
+                                            </strong></span>
+                                        </span>
+                                    </div>
+                                    <div class="job-information-row">
+                                        @if ($job->job_type !== 'Remote')
+                                            <span class="job-fact type-fact">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="2"/><path d="M8 6V4.5h8V6m-12.5 5h17M10 11v2h4v-2"/></svg>
+                                                <span class="job-fact-copy"><small>Employment type</small><strong>{{ $job->job_type }}</strong></span>
+                                            </span>
+                                        @endif
+                                        @if ($isRemote)
+                                            <span class="job-fact arrangement-fact">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8m-4-3.5V20"/></svg>
+                                                <span class="job-fact-copy"><small>Work arrangement</small><strong>Remote</strong></span>
+                                            </span>
+                                        @endif
+                                    </div>
                                 </div>
 
-                                <p class="job-description">
-                                    {{ \Illuminate\Support\Str::limit($job->description ?? '', 125) }}
-                                </p>
+                                <div class="job-description-block">
+                                    <p class="job-description">{{ \Illuminate\Support\Str::limit($job->description ?? '', 160) }}</p>
+                                    @if (\Illuminate\Support\Str::length($job->description ?? '') > 160)
+                                        <a class="read-more-link" href="{{ route('jobs.show', $job) }}">Read more</a>
+                                    @endif
+                                </div>
 
                                 <div class="card-meta">
-                                    <strong>
-                                        @if ($job->salary_min !== null || $job->salary_max !== null)
-                                            Rs.
-                                            {{ $job->salary_min !== null ? number_format((float) $job->salary_min) : '—' }}
-                                            –
-                                            {{ $job->salary_max !== null ? number_format((float) $job->salary_max) : '—' }}
-                                            <small>/ month</small>
-                                        @else
-                                            Salary not specified
-                                        @endif
-                                    </strong>
-
                                     <time datetime="{{ $job->created_at?->toIso8601String() }}">
                                         {{ $job->created_at?->diffForHumans() ?? 'Recently' }}
                                     </time>
+                                    <span>{{ $job->applications_count }} {{ \Illuminate\Support\Str::plural('applicant', $job->applications_count) }}</span>
                                 </div>
 
                                 {{-- Job actions --}}
                                 <div class="card-actions">
                                     <a class="details-button"
-                                        href="{{ route('jobs.show', $job) }} ?return_to={{ urlencode(url()->full()) }}">
+                                        href="{{ route('jobs.show', $job) }}?return_to={{ urlencode(url()->full()) }}">
                                         View Details
                                     </a>
 
                                     @auth
                                         @if (auth()->user()->isJobSeeker())
-                                            <form method="POST" action="{{ route('jobs.save', $job) }}">
+                                            <form method="POST" action="{{ route('jobs.save', $job) }}" class="bookmark-form">
                                                 @csrf
-
-                                                @if (in_array($job->id, $savedJobIds))
-                                                    <button type="submit" class="save-job-button is-saved"
-                                                        aria-pressed="true" aria-label="Unsave {{ $job->title }}">
-                                                        ★ Saved
-                                                    </button>
-                                                @else
-                                                    <button type="submit" class="save-job-button" aria-pressed="false"
-                                                        aria-label="Save {{ $job->title }}">
-                                                        ☆ Save Job
-                                                    </button>
-                                                @endif
+                                                <button type="submit" class="save-job-button{{ $isSaved ? ' is-saved' : '' }}"
+                                                    aria-pressed="{{ $isSaved ? 'true' : 'false' }}"
+                                                    aria-label="{{ $isSaved ? 'Unsave' : 'Save' }} {{ $job->title }}"
+                                                    title="{{ $isSaved ? 'Remove saved job' : 'Save job' }}">
+                                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.75 3.75h10.5a1.5 1.5 0 0 1 1.5 1.5v15l-6.75-4.5-6.75 4.5v-15a1.5 1.5 0 0 1 1.5-1.5Z" /></svg>
+                                                </button>
                                             </form>
                                         @endif
                                     @else
-                                        <a class="save-job-button" href="{{ route('login') }}">
-                                            ☆ Save Job
+                                        <a class="save-job-button" href="{{ route('login') }}" aria-label="Sign in to save {{ $job->title }}" title="Sign in to save job">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.75 3.75h10.5a1.5 1.5 0 0 1 1.5 1.5v15l-6.75-4.5-6.75 4.5v-15a1.5 1.5 0 0 1 1.5-1.5Z" /></svg>
                                         </a>
                                     @endauth
 
-                                    @if ($job->status === 'open')
+                                    @if ($canApply)
                                         @auth
                                             @if (auth()->user()->isJobSeeker())
                                                 <a class="apply-button" href="{{ route('jobs.show', $job) }}#apply">
@@ -204,6 +226,8 @@
                                                 Apply Now
                                             </a>
                                         @endauth
+                                    @else
+                                        <span class="closed-action" aria-label="Applications closed">Closed</span>
                                     @endif
                                 </div>
                             </article>
