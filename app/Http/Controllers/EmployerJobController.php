@@ -452,13 +452,39 @@ class EmployerJobController extends Controller
     public function applicants(Request $request, JobListing $job): View
     {
         $this->authorizeOwner($request, $job);
-        $applications = $job->applications()->with(['applicant.jobSeekerProfile'])->latest()->paginate(10);
+
+        $query = $job->applications()
+            ->with([
+                'applicant.jobSeekerProfile',
+                'applicant.skills',
+                'applicant.workExperiences',
+                'applicant.education',
+            ]);
+
+        $status = $request->query('status');
+        if (in_array($status, ['submitted', 'reviewing', 'shortlisted', 'rejected'], true)) {
+            $query->where('status', $status);
+        }
+
+        if ($request->filled('search')) {
+            $search = trim($request->query('search'));
+            $query->whereHas('applicant', function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%");
+            });
+        }
+
+        $applications = $query->latest()->paginate(10)->withQueryString();
+
         $statusCounts = $job->applications()
             ->selectRaw('status, COUNT(*) as aggregate')
             ->groupBy('status')
             ->pluck('aggregate', 'status');
 
-        return view('employer.jobs.applicants', compact('job', 'applications', 'statusCounts'));
+        $currentStatus = $status;
+        $searchQuery = $request->query('search', '');
+
+        return view('employer.jobs.applicants', compact('job', 'applications', 'statusCounts', 'currentStatus', 'searchQuery'));
     }
 
     public function updateApplication(Request $request, JobListing $job, JobApplication $application): RedirectResponse
