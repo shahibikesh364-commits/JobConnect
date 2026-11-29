@@ -91,6 +91,7 @@ class JobSeekerFeatureController extends Controller
                 ->where('status', 'open')
                 ->whereNotIn('employer_id', $privateEmployers)
                 ->whereIn('company_name', $companyNames)
+                ->with('employer.employerSetting')
                 ->latest()
                 ->get(['id', 'employer_id', 'company_name', 'title', 'location', 'job_type', 'salary_min', 'salary_max', 'created_at'])
                 ->groupBy('company_name');
