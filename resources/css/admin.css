@@ -7942,4 +7942,16 @@ html[data-theme="dark"] .admin-employer-avatar {
     }
 }
 
+html:not([data-theme="dark"]) .panel-badge.green {
+    border: 1px solid #a7f3d0;
+    background: #ecfdf5;
+    color: #047857;
+}
+
+html[data-theme="dark"] .panel-badge.green {
+    border: 1px solid #285943;
+    background: #1c3a32;
+    color: #8fe0bb;
+}
+
 
