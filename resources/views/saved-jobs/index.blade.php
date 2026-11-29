@@ -9,7 +9,7 @@
     @vite(['resources/css/saved-jobs.css', 'resources/css/notifications.css', 'resources/js/app.js', 'resources/js/saved-jobs.js'])
 </head>
 
-<body class="saved-jobs-page">
+<body class="saved-jobs-page jobs-list-page">
     <div class="dashboard-shell">
         <x-job-seeker-sidebar active="saved-jobs" />
 
@@ -170,6 +170,10 @@
                                     $companyInitial = \Illuminate\Support\Str::upper(
                                         \Illuminate\Support\Str::substr(trim($job->company_name), 0, 1),
                                     );
+                                    $logoPath = $job->employer?->employerSetting?->company_logo;
+                                    $logoUrl = $logoPath && \Illuminate\Support\Facades\Storage::disk('public')->exists($logoPath)
+                                        ? \Illuminate\Support\Facades\Storage::disk('public')->url($logoPath)
+                                        : null;
                                     $salaryText = null;
                                     if ($job->salary_min !== null && $job->salary_max !== null) {
                                         $salaryText =
@@ -186,92 +190,89 @@
                                             'Up to Rs. ' . number_format((float) $job->salary_max, 0) . ' / month';
                                     }
                                 @endphp
-                                <article class="saved-job-card">
-                                    <div class="saved-job-card-top">
-                                        <span class="saved-company-mark"
-                                            aria-hidden="true">{{ $companyInitial ?: 'J' }}</span>
-                                        <div class="saved-job-heading">
-                                            <p class="saved-company-name">{{ $job->company_name }}</p>
-                                            <h3><a href="{{ route('jobs.show', $job) }}">{{ $job->title }}</a></h3>
+                                <article class="job-card saved-job-card">
+                                    <div class="card-heading">
+                                        <span class="company-avatar" aria-hidden="true">
+                                            @if ($logoUrl)
+                                                <img src="{{ $logoUrl }}" alt="">
+                                            @else
+                                                {{ $companyInitial ?: 'J' }}
+                                            @endif
+                                        </span>
+                                        <div class="card-title-block">
+                                            <p class="company-name">{{ $job->company_name }}</p>
+                                            <h2><a href="{{ route('jobs.show', $job) }}">{{ $job->title }}</a></h2>
                                         </div>
-                                        <button class="saved-share-button" type="button" data-share-job
-                                            data-share-title="{{ $job->title }}"
-                                            data-share-url="{{ route('jobs.show', $job) }}"
-                                            aria-label="Share {{ $job->title }}" title="Share job">
-                                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                                <path
-                                                    d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
-                                            </svg>
-                                        </button>
+                                        <div class="card-heading-actions">
+                                            <span class="job-status {{ $acceptingApplications ? 'is-open' : 'is-closed' }}">
+                                                {{ $deadlinePassed ? 'Expired' : ($closingSoon ? 'Closing soon' : ($acceptingApplications ? 'Open' : 'Closed')) }}
+                                            </span>
+                                            <button class="saved-share-button" type="button" data-share-job
+                                                data-share-title="{{ $job->title }}" data-share-url="{{ route('jobs.show', $job) }}"
+                                                aria-label="Share {{ $job->title }}" title="Share job">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+                                            </button>
+                                        </div>
                                     </div>
 
                                     <div class="saved-job-badges">
-                                        @if ($deadlinePassed)
-                                            <span class="saved-status-badge is-expired">Expired</span>
-                                        @elseif ($job->status !== 'open')
-                                            <span class="saved-status-badge is-closed">Closed</span>
-                                        @elseif ($closingSoon)
-                                            <span class="saved-status-badge is-closing">Closing soon</span>
-                                        @else
-                                            <span class="saved-status-badge is-open">Open</span>
-                                        @endif
-                                        <span
-                                            class="saved-status-badge {{ $applied ? 'is-applied' : 'is-neutral' }}">{{ $applied ? 'Applied' : 'Not applied' }}</span>
-                                        @if ($job->job_type)
-                                            <span class="saved-job-type-badge">{{ $job->job_type }}</span>
-                                        @endif
+                                        <span class="saved-status-badge {{ $applied ? 'is-applied' : 'is-neutral' }}">{{ $applied ? 'Applied' : 'Not applied' }}</span>
                                     </div>
 
-                                    <div class="saved-job-facts">
+                                    <div class="job-information has-deadline">
                                         @if ($job->location)
-                                            <span><span aria-hidden="true">⌖</span>{{ $job->location }}</span>
+                                            <span class="job-fact location-fact">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.25"/></svg>
+                                                <span class="job-fact-copy"><small>Location</small><strong>{{ $job->location }}</strong></span>
+                                            </span>
                                         @endif
-                                        @if ($salaryText)
-                                            <span><span aria-hidden="true">₨</span>{{ $salaryText }}</span>
+                                        <span class="job-fact salary-fact">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m4-14.5c-.7-1-2-1.5-4-1.5-2.2 0-3.5 1.1-3.5 2.7 0 4.4 7.5 1.8 7.5 6.3 0 1.9-1.6 3-4 3-1.8 0-3.5-.7-4.5-1.9"/></svg>
+                                            <span class="job-fact-copy"><small>Salary range</small><strong>{{ $salaryText ? str_replace('Rs.', 'NPR', str_replace(' / month', '', $salaryText)) : 'Not specified' }}@if ($salaryText)<small>/ month</small>@endif</strong></span>
+                                        </span>
+                                        <span class="job-fact deadline-fact">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3.5 9.5h17m-12 4h2m3 0h2m-7 3h2"/></svg>
+                                            <span class="job-fact-copy">
+                                                <small>Application deadline</small>
+                                                <strong class="{{ $deadlinePassed ? 'deadline-expired' : ($closingSoon ? 'deadline-closing' : (!$deadline ? 'deadline-no-date' : '')) }}">
+                                                    {{ $deadline ? $deadline->format('M j, Y') : 'No deadline listed' }}
+                                                    @if ($deadlinePassed)
+                                                        <small>Deadline passed</small>
+                                                    @elseif ($closingSoon)
+                                                        <small>{{ $daysRemaining === 0 ? 'Due today' : $daysRemaining . ' days left' }}</small>
+                                                    @endif
+                                                </strong>
+                                            </span>
+                                        </span>
+                                        @if ($job->job_type)
+                                            <span class="job-fact type-fact">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="2"/><path d="M8 6V4.5h8V6m-12.5 5h17M10 11v2h4v-2"/></svg>
+                                                <span class="job-fact-copy"><small>Employment type</small><strong>{{ $job->job_type }}</strong></span>
+                                            </span>
                                         @endif
-                                        <span><span aria-hidden="true">◷</span>Posted
-                                            {{ $savedJob->job->created_at->format('M j, Y') }}</span>
-                                        <span><span aria-hidden="true">▣</span>Saved
-                                            {{ $savedJob->created_at->format('M j, Y') }}</span>
                                     </div>
 
-                                    <p class="saved-job-description">
-                                        {{ \Illuminate\Support\Str::limit($job->description, 150) }}</p>
-
-                                    <div class="saved-deadline-row">
-                                        <span>Application deadline</span>
-                                        @if ($deadline)
-                                            <strong
-                                                class="{{ $deadlinePassed ? 'deadline-expired' : ($closingSoon ? 'deadline-closing' : '') }}">
-                                                {{ $deadline->format('M j, Y') }}
-                                                @if (!$deadlinePassed && $job->status === 'open')
-                                                    <small>{{ $daysRemaining === 0 ? 'Due today' : $daysRemaining . ' days left' }}</small>
-                                                @elseif ($deadlinePassed)
-                                                    <small>Deadline passed</small>
-                                                @endif
-                                            </strong>
-                                        @else
-                                            <strong class="deadline-no-date">No deadline listed</strong>
-                                        @endif
+                                    <div class="job-description-block">
+                                        <p class="job-description">{{ \Illuminate\Support\Str::limit(\Illuminate\Support\Str::of($job->description ?? '')->replaceMatches('/(\*\*|__|~~|`)/', '')->toString(), 150) }}</p>
                                     </div>
 
-                                    <div class="saved-job-actions">
-                                        <a class="saved-secondary-button" href="{{ route('jobs.show', $job) }}">View
-                                            details</a>
+                                    <div class="card-meta">
+                                        <time datetime="{{ $job->created_at?->toIso8601String() }}">Posted {{ $job->created_at?->format('M j, Y') }}</time>
+                                        <span>Saved {{ $savedJob->created_at->format('M j, Y') }}</span>
+                                    </div>
+
+                                    <div class="saved-job-actions card-actions">
+                                        <a class="details-button" href="{{ route('jobs.show', $job) }}">View details</a>
                                         @if ($applied)
-                                            <a class="saved-applied-button"
-                                                href="{{ route('applications.mine') }}">View application</a>
+                                            <a class="apply-button" href="{{ route('applications.mine') }}">View application</a>
                                         @elseif ($acceptingApplications)
-                                            <a class="saved-primary-button"
-                                                href="{{ route('jobs.apply.start', $job) }}">Apply now <span
-                                                    aria-hidden="true">→</span></a>
+                                            <a class="apply-button" href="{{ route('jobs.apply.start', $job) }}">Apply now <span aria-hidden="true">→</span></a>
                                         @else
-                                            <span class="saved-disabled-button">Applications closed</span>
+                                            <span class="closed-action">Applications closed</span>
                                         @endif
                                     </div>
 
-                                    <form class="saved-remove-form" method="POST"
-                                        action="{{ route('saved-jobs.destroy', $savedJob) }}" data-confirm-remove>
+                                    <form class="saved-remove-form" method="POST" action="{{ route('saved-jobs.destroy', $savedJob) }}" data-confirm-remove>
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit">Remove from saved jobs</button>
