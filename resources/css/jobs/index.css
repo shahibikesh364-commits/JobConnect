@@ -1194,6 +1194,7 @@ html[data-theme="dark"] .jobs-list-page .card-actions .apply-button { border-col
 @media (min-width: 1051px) {
     .jobs-list-page .job-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+.jobs-list-page .job-grid { scroll-margin-top: 82px; }
 .jobs-list-page .job-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
