@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\EmployerSetting;
+use App\Models\JobApplication;
 use App\Models\JobListing;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -53,7 +54,10 @@ class JobSeekerCompanyProfileController extends Controller
             ->where('employer_id', $employerId)
             ->whereIn('status', ['open', 'closed'])
             ->count();
-        $jobTypes = (clone $publicJobs)
+        $jobTypeJobs = $isAdmin
+            ? JobListing::query()->where('employer_id', $employerId)->whereIn('status', ['open', 'closed'])
+            : clone $publicJobs;
+        $jobTypes = (clone $jobTypeJobs)
             ->select('job_type')
             ->whereNotNull('job_type')
             ->distinct()
@@ -83,13 +87,23 @@ class JobSeekerCompanyProfileController extends Controller
             ->latest('id')
             ->first();
 
-        $jobs = (clone $publicJobs)
+        $profileJobs = $isAdmin
+            ? JobListing::query()->where('employer_id', $employerId)->whereIn('status', ['open', 'closed'])
+            : clone $publicJobs;
+
+        $jobs = $profileJobs
             ->when($search !== '', fn ($query) => $query->where('title', 'like', "%{$search}%"))
             ->when($jobType !== '', fn ($query) => $query->where('job_type', $jobType))
             ->orderBy('created_at', $sort === 'oldest' ? 'asc' : 'desc')
             ->orderBy('id', $sort === 'oldest' ? 'asc' : 'desc')
-            ->paginate(6)
+            ->paginate($isAdmin ? 10 : 6)
             ->withQueryString();
+
+        $applicationCount = $isAdmin
+            ? JobApplication::query()
+                ->whereIn('job_listing_id', JobListing::query()->select('id')->where('employer_id', $employerId))
+                ->count()
+            : null;
 
         $listingCompanyName = JobListing::query()
             ->where('employer_id', $employerId)
@@ -118,10 +132,12 @@ class JobSeekerCompanyProfileController extends Controller
             default => 'Back to companies',
         };
 
-        return view('job-seeker.companies.show', compact(
+        $viewData = compact(
             'employer', 'settings', 'jobs', 'companyName', 'logoUrl', 'backUrl', 'backLabel', 'isOwner',
             'openJobCount', 'publishedJobCount', 'jobTypes', 'openJobTypes', 'openJobLocations', 'latestOpportunity',
-            'search', 'jobType', 'sort', 'websiteUrl', 'socialLinks'
-        ));
+            'search', 'jobType', 'sort', 'websiteUrl', 'socialLinks', 'applicationCount'
+        );
+
+        return view($isAdmin ? 'admin.employers.profile' : 'job-seeker.companies.show', $viewData);
     }
 }
