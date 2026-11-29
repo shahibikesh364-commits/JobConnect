@@ -136,4 +136,4 @@
         </table>
     </div>
 </div>
-@include('admin.pagination', ['paginator' => $jobs])
+@include('admin.pagination', ['paginator' => $jobs, 'anchor' => 'jobs-listings-top'])
