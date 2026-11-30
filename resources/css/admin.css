@@ -6541,6 +6541,46 @@ html:not([data-theme="dark"]) .command-card {
     border-color: #e0e1e8;
 }
 
+@media (max-width: 560px) {
+    .recent-jobs-panel .activity-feed-item {
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 8px 10px;
+        padding: 11px;
+    }
+    .recent-jobs-panel .feed-content { display: contents; }
+    .recent-jobs-panel .feed-title {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+        min-width: 0;
+    }
+    .recent-jobs-panel .status-badge {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: center;
+        white-space: nowrap;
+    }
+    .recent-jobs-panel .feed-meta {
+        display: grid;
+        grid-column: 2 / 4;
+        grid-row: 2;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 4px 8px;
+        min-width: 0;
+        line-height: 1.4;
+    }
+    .recent-jobs-panel .feed-meta > .feed-dot { display: none; }
+    .recent-jobs-panel .feed-meta > span:first-child {
+        grid-column: 1 / -1;
+        overflow-wrap: anywhere;
+    }
+    .recent-jobs-panel .feed-meta > span:nth-child(3) { min-width: 0; overflow-wrap: anywhere; }
+    .recent-jobs-panel .feed-meta > span:last-child { white-space: nowrap; }
+}
+
 html:not([data-theme="dark"]) .admin-hero-banner {
     background: linear-gradient(120deg, #292943 0%, #383849 100%);
 }
