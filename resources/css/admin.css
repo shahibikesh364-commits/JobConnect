@@ -7303,6 +7303,7 @@ html[data-theme="dark"] .admin-account-preference-item .theme-toggle:hover {
 
 .admin-account-overview-card {
     display: grid;
+    position: relative;
     min-height: 70px;
     align-content: center;
     gap: 6px;
@@ -7311,6 +7312,28 @@ html[data-theme="dark"] .admin-account-preference-item .theme-toggle:hover {
     border-radius: 10px;
     background: #fff;
 }
+
+.admin-account-status-icon {
+    position: absolute;
+    top: 13px;
+    right: 14px;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border: 1px solid #bbf7d0;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #f0fdf4, #dcfce7);
+    color: #16a34a;
+}
+
+.admin-account-status-icon.is-negative {
+    border-color: #fecaca;
+    background: linear-gradient(145deg, #fff1f2, #fee2e2);
+    color: #dc2626;
+}
+
+.admin-account-status-icon svg { width: 17px; height: 17px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
 
 .admin-account-overview-card span {
     color: #64748b;
@@ -7445,6 +7468,9 @@ html[data-theme="dark"] .admin-account-overview-card {
     border-color: #343b4b;
     background: #1b2230;
 }
+
+html[data-theme="dark"] .admin-account-status-icon { border-color: #315b46; background: linear-gradient(145deg, #263d31, #1c3529); color: #83d7a9; }
+html[data-theme="dark"] .admin-account-status-icon.is-negative { border-color: #633c43; background: linear-gradient(145deg, #402a31, #35252b); color: #fda4af; }
 
 html[data-theme="dark"] .admin-account-identity h2,
 html[data-theme="dark"] .admin-account-overview-card strong,
