@@ -16,6 +16,13 @@
         $salaryText = ($job->salary_min !== null || $job->salary_max !== null)
             ? 'NPR ' . ($job->salary_min !== null ? number_format((float) $job->salary_min) : '—') . ' – ' . ($job->salary_max !== null ? number_format((float) $job->salary_max) : '—')
             : 'Not specified';
+        $readinessItems = [
+            ['label' => 'Job description', 'complete' => filled(trim((string) $job->description))],
+            ['label' => 'Requirements', 'complete' => filled(trim((string) $job->requirements))],
+            ['label' => 'Salary range', 'complete' => $job->salary_min !== null || $job->salary_max !== null],
+            ['label' => 'Application deadline', 'complete' => $job->application_deadline !== null],
+        ];
+        $readinessCount = collect($readinessItems)->where('complete', true)->count();
 
         $requirementsText = html_entity_decode((string) ($job->requirements ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $requirementsText = preg_replace('/<\s*br\s*\/?>/i', "\n", $requirementsText);
@@ -190,6 +197,45 @@
                                 <input type="hidden" name="status" value="open">
                                 <button class="employer-action-secondary employer-quick-action-secondary" type="submit">Reopen listing</button>
                             </form>
+                        @endif
+                    </section>
+
+                    <section class="employer-job-detail-card employer-readiness-card">
+                        <div class="employer-detail-section-heading">
+                            <span class="employer-detail-section-icon" aria-hidden="true">✓</span>
+                            <div><h2>Listing readiness</h2><p>Key information candidates look for</p></div>
+                        </div>
+                        <div class="employer-readiness-summary"><strong>{{ $readinessCount }} of {{ count($readinessItems) }}</strong><span>details included</span></div>
+                        <div class="employer-readiness-track" role="img" aria-label="{{ $readinessCount }} of {{ count($readinessItems) }} key listing details included">
+                            <span style="width: {{ ($readinessCount / count($readinessItems)) * 100 }}%"></span>
+                        </div>
+                        <ul class="employer-readiness-list">
+                            @foreach ($readinessItems as $item)
+                                <li class="{{ $item['complete'] ? 'is-complete' : 'is-missing' }}">
+                                    <span aria-hidden="true">{{ $item['complete'] ? '✓' : '○' }}</span>
+                                    <span>{{ $item['label'] }}</span>
+                                    <small>{{ $item['complete'] ? 'Added' : 'Missing' }}</small>
+                                </li>
+                            @endforeach
+                        </ul>
+                        @if ($readinessCount < count($readinessItems))
+                            <p class="employer-readiness-note">Add the missing details so candidates can better assess the role.</p>
+                        @else
+                            <p class="employer-readiness-note">Your listing includes the key details candidates need to assess the role.</p>
+                        @endif
+                    </section>
+
+                    <section class="employer-job-detail-card employer-recruitment-next-card">
+                        <div class="employer-detail-section-heading">
+                            <span class="employer-detail-section-icon" aria-hidden="true">↗</span>
+                            <div><h2>Recruitment next steps</h2><p>Keep your hiring process moving</p></div>
+                        </div>
+                        @if ($job->applications_count > 0)
+                            <p>You have {{ number_format($job->applications_count) }} {{ \Illuminate\Support\Str::plural('application', $job->applications_count) }} to review. Check candidate profiles and update their status from the applicant list.</p>
+                            <a href="{{ route('employer.jobs.applicants', $job) }}">Open applicant list <span aria-hidden="true">→</span></a>
+                        @else
+                            <p>No applications have been recorded yet. Keep the listing details current and check back as candidates respond.</p>
+                            <a href="{{ route('employer.jobs.edit', $job) }}">Review listing details <span aria-hidden="true">→</span></a>
                         @endif
                     </section>
                 </aside>
