@@ -4,6 +4,7 @@
     $page = match (true) {
         request()->routeIs('employer.dashboard') => ['Dashboard', 'Employer workspace overview', '▦'],
         request()->routeIs('employer.jobs.index') => ['My Job Listings', 'Manage and monitor your job posts', '▤'],
+        request()->routeIs('employer.jobs.show') => ['Job Details', 'Review your listing and its performance', '▣'],
         request()->routeIs('employer.applicants.index', 'employer.jobs.applicants') => ['Applicants', 'Review candidates and manage your recruitment pipeline', '♙'],
         request()->routeIs('employer.jobs.create') => ['Post a Job', 'Create a listing to reach qualified candidates', '＋'],
         request()->routeIs('employer.jobs.edit') => ['Edit Job Listing', 'Update your job details and requirements', '✎'],
