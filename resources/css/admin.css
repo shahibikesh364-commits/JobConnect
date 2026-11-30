@@ -3413,15 +3413,20 @@ html[data-theme="dark"] .shortcut-links a:hover {
 }
 
 .recent-users-panel .panel-head,
-.recent-jobs-panel .panel-head { align-items: center; }
+.recent-jobs-panel .panel-head,
+.recent-applications-panel .panel-head { align-items: center; }
 .recent-users-panel .panel-head > div,
-.recent-jobs-panel .panel-head > div { flex: 1 1 auto; }
+.recent-jobs-panel .panel-head > div,
+.recent-applications-panel .panel-head > div { flex: 1 1 auto; }
 .recent-users-panel .panel-title,
-.recent-jobs-panel .panel-title { line-height: 1.35; }
+.recent-jobs-panel .panel-title,
+.recent-applications-panel .panel-title { line-height: 1.35; }
 .recent-users-panel .panel-desc,
-.recent-jobs-panel .panel-desc { max-width: 34rem; line-height: 1.5; }
+.recent-jobs-panel .panel-desc,
+.recent-applications-panel .panel-desc { max-width: 34rem; line-height: 1.5; }
 .recent-users-panel .panel-action-btn,
-.recent-jobs-panel .panel-action-btn {
+.recent-jobs-panel .panel-action-btn,
+.recent-applications-panel .panel-action-btn {
     flex: 0 0 auto;
     white-space: nowrap;
     padding: 8px 10px;
@@ -3431,19 +3436,22 @@ html[data-theme="dark"] .shortcut-links a:hover {
     color: #4f46e5;
 }
 .recent-users-panel .panel-action-btn:hover,
-.recent-jobs-panel .panel-action-btn:hover {
+.recent-jobs-panel .panel-action-btn:hover,
+.recent-applications-panel .panel-action-btn:hover {
     border-color: #c7d2fe;
     background: #f8faff;
     color: #3730a3;
 }
 html[data-theme="dark"] .recent-users-panel .panel-action-btn,
-html[data-theme="dark"] .recent-jobs-panel .panel-action-btn {
+html[data-theme="dark"] .recent-jobs-panel .panel-action-btn,
+html[data-theme="dark"] .recent-applications-panel .panel-action-btn {
     border-color: #3a4354;
     background: #29283c;
     color: #b8b5ff;
 }
 html[data-theme="dark"] .recent-users-panel .panel-action-btn:hover,
-html[data-theme="dark"] .recent-jobs-panel .panel-action-btn:hover {
+html[data-theme="dark"] .recent-jobs-panel .panel-action-btn:hover,
+html[data-theme="dark"] .recent-applications-panel .panel-action-btn:hover {
     border-color: #55528c;
     background: #292d40;
     color: #d0ceff;
@@ -3451,14 +3459,18 @@ html[data-theme="dark"] .recent-jobs-panel .panel-action-btn:hover {
 
 @media (max-width: 560px) {
     .recent-users-panel .panel-head,
-    .recent-jobs-panel .panel-head { display: flex; align-items: flex-start; gap: 12px; }
+    .recent-jobs-panel .panel-head,
+    .recent-applications-panel .panel-head { display: flex; align-items: flex-start; gap: 12px; }
     .recent-users-panel .panel-head > div,
-    .recent-jobs-panel .panel-head > div { flex: 1 1 auto; min-width: 0; }
+    .recent-jobs-panel .panel-head > div,
+    .recent-applications-panel .panel-head > div { flex: 1 1 auto; min-width: 0; }
     .recent-users-panel .panel-title { white-space: nowrap; font-size: 13px; }
     .recent-users-panel .panel-action-btn,
-    .recent-jobs-panel .panel-action-btn { gap: 4px; margin-left: auto; padding: 6px 7px; font-size: 10px; }
+    .recent-jobs-panel .panel-action-btn,
+    .recent-applications-panel .panel-action-btn { gap: 4px; margin-left: auto; padding: 6px 7px; font-size: 10px; }
     .recent-users-panel .panel-action-btn svg,
-    .recent-jobs-panel .panel-action-btn svg { width: 12px; height: 12px; }
+    .recent-jobs-panel .panel-action-btn svg,
+    .recent-applications-panel .panel-action-btn svg { width: 12px; height: 12px; }
 }
 
 /* STACKED BAR */
@@ -6579,6 +6591,44 @@ html:not([data-theme="dark"]) .command-card {
     }
     .recent-jobs-panel .feed-meta > span:nth-child(3) { min-width: 0; overflow-wrap: anywhere; }
     .recent-jobs-panel .feed-meta > span:last-child { white-space: nowrap; }
+
+    .recent-applications-panel .activity-feed-item {
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 8px 10px;
+        padding: 11px;
+    }
+    .recent-applications-panel .feed-content { display: contents; }
+    .recent-applications-panel .feed-applicant {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+    .recent-applications-panel .status-badge {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: center;
+        white-space: nowrap;
+    }
+    .recent-applications-panel .feed-meta {
+        display: grid;
+        grid-column: 2 / 4;
+        grid-row: 2;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 4px 8px;
+        min-width: 0;
+        line-height: 1.4;
+    }
+    .recent-applications-panel .feed-meta > .feed-dot { display: none; }
+    .recent-applications-panel .feed-meta > span:first-child {
+        grid-column: 1 / -1;
+        overflow-wrap: anywhere;
+    }
+    .recent-applications-panel .feed-meta > span:last-child { grid-column: 2; white-space: nowrap; }
 }
 
 html:not([data-theme="dark"]) .admin-hero-banner {
