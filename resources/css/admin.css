@@ -1273,7 +1273,9 @@ td small {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-top: 15px;
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--admin-border);
     color: #798395;
     font-size: 11px;
 }
@@ -1281,6 +1283,7 @@ td small {
 .admin-pagination > div {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 4px;
 }
 
@@ -1411,8 +1414,15 @@ td small {
     }
 
     .admin-pagination {
+        width: 100%;
         align-items: flex-start;
         flex-direction: column;
+        gap: 10px;
+    }
+
+    .admin-pagination > div {
+        width: 100%;
+        justify-content: center;
     }
 }
 
