@@ -421,7 +421,7 @@
                         <span
                             class="employer-dashboard-rank">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                         <div class="employer-dashboard-top-job-title"><a
-                                href="{{ route('jobs.show', $job) }}">{{ $job->title }}</a><span
+                                href="{{ route('employer.jobs.show', $job) }}">{{ $job->title }}</a><span
                                 class="status-badge {{ strtolower($job->status) }}">{{ ucfirst($job->status) }}</span>
                         </div>
                         <span><strong>{{ number_format($job->views_count) }}</strong><small>views</small></span>
