@@ -184,7 +184,7 @@
                                 <div class="role-card-inner">
                                     <span class="role-badge-label">APPLIED FOR ROLE</span>
                                     @if ($application->job)
-                                        <a href="{{ route('jobs.show', $application->job) }}" class="role-title-link" target="_blank">
+                                        <a href="{{ route('employer.jobs.show', $application->job) }}" class="role-title-link">
                                             {{ $application->job->title }}
                                         </a>
                                         <span class="role-company-line">
