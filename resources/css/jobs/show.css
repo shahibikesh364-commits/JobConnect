@@ -34,6 +34,8 @@ html {
 }
 
 body {
+    display: flex;
+    flex-direction: column;
     min-height: 100vh;
     font-family:
         Inter,
@@ -52,7 +54,8 @@ body {
 
 .job-show-shell {
     display: flex;
-    min-height: 100vh;
+    flex: 1 0 auto;
+    min-height: 0;
 }
 
 .job-show-main {
@@ -1269,7 +1272,7 @@ textarea:focus-visible {
 .job-show-main .details-container {
     width: 100%;
     max-width: none;
-    padding: 24px clamp(20px, 3.2vw, 48px) 60px;
+    padding: 24px clamp(20px, 3.2vw, 48px) 20px;
     margin: 0;
     box-sizing: border-box;
 }
@@ -2208,7 +2211,7 @@ textarea:focus-visible {
 }
 
 .job-show-main .sidebar-secondary-links {
-    margin-top: 12px;
+    margin-top: 0;
 }
 
 .job-show-main .editorial-opportunities-link {
@@ -2216,7 +2219,7 @@ textarea:focus-visible {
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 10px;
+    padding: 4px 10px;
     color: #64748b;
     font-size: 12px;
     font-weight: 600;
