@@ -287,7 +287,7 @@
                         </span>
 
                         <div class="employer-dashboard-top-job-title">
-                            <a href="{{ route('jobs.show', $job) }}">
+                            <a href="{{ route('employer.jobs.show', $job) }}">
                                 {{ $job->title }}
                             </a>
 
