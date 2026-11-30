@@ -32,6 +32,9 @@
         </article>
         <article class="admin-account-overview-card">
             <span>Account status</span>
+            <span class="admin-account-status-icon {{ $user->is_active ? 'is-positive' : 'is-negative' }}" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 19 6v5.1c0 4.5-2.9 7.8-7 9.4-4.1-1.6-7-4.9-7-9.4V6l7-2.5Z"/><path d="m8.8 11.8 2.1 2.1 4.4-4.5"/></svg>
+            </span>
             <strong class="{{ $user->is_active ? 'is-positive' : 'is-negative' }}">
                 {{ $user->is_active ? 'Active' : 'Inactive' }}
             </strong>
