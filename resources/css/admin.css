@@ -7515,6 +7515,39 @@ html[data-theme="dark"] .admin-account-tracking-note {
     .admin-account-permissions { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Keep the account header quiet, legible, and consistent with the settings cards. */
+.admin-account-page > .admin-page-intro {
+    max-width: 720px;
+    margin-bottom: 18px;
+}
+.admin-account-page > .admin-page-intro .admin-eyebrow {
+    margin-bottom: 8px;
+    color: #4f46e5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+.admin-account-page > .admin-page-intro h2 {
+    margin: 0 0 6px;
+    color: #202b3d;
+    font-size: clamp(22px, 2vw, 26px);
+    line-height: 1.25;
+    letter-spacing: -.02em;
+}
+.admin-account-page > .admin-page-intro p:last-child {
+    max-width: 520px;
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.55;
+}
+.admin-account-hero {
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .035);
+}
+html[data-theme="dark"] .admin-account-page > .admin-page-intro h2 { color: #edf0f8; }
+html[data-theme="dark"] .admin-account-page > .admin-page-intro .admin-eyebrow { color: #91a8ff; }
+
 /* Keep account settings compact, with cards sized to their content. */
 .admin-account-page > .admin-page-intro { margin-bottom: 14px; }
 .admin-account-hero { min-height: 0; padding: 16px 20px; margin-bottom: 12px; }
