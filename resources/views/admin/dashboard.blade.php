@@ -225,7 +225,7 @@
     </section>
 
     {{-- Recent Users Table --}}
-    <section class="admin-panel full-panel">
+    <section class="admin-panel full-panel recent-users-panel">
         <div class="panel-head">
             <div>
                 <h3 class="panel-title">Recent User Registrations</h3>
