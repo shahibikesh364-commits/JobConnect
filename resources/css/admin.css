@@ -6617,6 +6617,24 @@ html[data-theme="dark"] .admin-account-dropdown-logout:hover { background: rgba(
     outline-offset: 3px;
 }
 
+html[data-theme="dark"] .admin-account-dropdown {
+    background: #202735;
+    border-color: #3b4557;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+}
+
+html[data-theme="dark"] .admin-account-dropdown a {
+    color: #edf0f8;
+}
+
+html[data-theme="dark"] .admin-account-dropdown a:hover {
+    background: rgba(148, 163, 184, 0.14);
+}
+
+html[data-theme="dark"] .admin-account-dropdown form {
+    border-top-color: #3b4557;
+}
+
 @media (min-width: 1800px) {
     .admin-content {
         width: min(100%, 3200px);
