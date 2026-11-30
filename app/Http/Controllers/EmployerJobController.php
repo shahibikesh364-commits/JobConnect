@@ -403,6 +403,14 @@ class EmployerJobController extends Controller
         return redirect()->route('employer.jobs.index');
     }
 
+    public function show(Request $request, JobListing $job): View
+    {
+        $this->authorizeOwner($request, $job);
+        $job->loadCount(['applications', 'views']);
+
+        return view('employer.jobs.show', compact('job'));
+    }
+
     public function edit(Request $request, JobListing $job): View
     {
         $this->authorizeOwner($request, $job);
