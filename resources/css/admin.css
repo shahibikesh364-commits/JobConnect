@@ -3427,7 +3427,7 @@ html[data-theme="dark"] .shortcut-links a:hover {
     padding: 8px 10px;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
-    background: #fff;
+    background: #f7f7ff;
     color: #4f46e5;
 }
 .recent-users-panel .panel-action-btn:hover,
@@ -3439,7 +3439,7 @@ html[data-theme="dark"] .shortcut-links a:hover {
 html[data-theme="dark"] .recent-users-panel .panel-action-btn,
 html[data-theme="dark"] .recent-jobs-panel .panel-action-btn {
     border-color: #3a4354;
-    background: #222938;
+    background: #29283c;
     color: #b8b5ff;
 }
 html[data-theme="dark"] .recent-users-panel .panel-action-btn:hover,
