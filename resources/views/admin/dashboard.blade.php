@@ -289,13 +289,16 @@
     {{-- Activity Split: Recent Jobs & Applications --}}
     <section class="admin-dual-grid">
         {{-- Recent Jobs --}}
-        <article class="admin-panel">
+        <article class="admin-panel recent-jobs-panel">
             <div class="panel-head">
                 <div>
                     <h3 class="panel-title">Latest Job Postings</h3>
                     <p class="panel-desc">Recent postings submitted by hiring employers.</p>
                 </div>
-                <a href="{{ route('admin.jobs.index') }}" class="panel-action-link">All Jobs →</a>
+                <a href="{{ route('admin.jobs.index') }}" class="panel-action-btn">
+                    <span>All Jobs</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
             </div>
 
             <div class="activity-feed">
