@@ -164,6 +164,9 @@ Route::middleware(['auth', 'role:employer'])
         Route::post('/jobs', [EmployerJobController::class, 'store'])
             ->name('jobs.store');
 
+        Route::get('/jobs/{job}', [EmployerJobController::class, 'show'])
+            ->name('jobs.show');
+
         Route::get('/jobs/{job}/edit', [EmployerJobController::class, 'edit'])
             ->name('jobs.edit');
 

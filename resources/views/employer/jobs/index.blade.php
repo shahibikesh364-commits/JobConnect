@@ -56,7 +56,7 @@
                             </div>
                             <div class="employer-listing-copy">
                                 <div class="employer-listing-title-row">
-                                    <h3><a href="{{ route('jobs.show', $job) }}">{{ $job->title }}</a></h3>
+                                    <h3><a href="{{ route('employer.jobs.show', $job) }}">{{ $job->title }}</a></h3>
                                     <span class="employer-listing-status is-{{ $job->status }}">
                                         <span class="status-indicator"></span>
                                         {{ ucfirst($job->status) }}
