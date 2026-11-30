@@ -10,6 +10,7 @@ html[data-theme="dark"] {
 :is(
     .activity-icon,
     .admin-account-section-icon,
+    .admin-account-status-icon,
     .admin-brand-icon,
     .admin-shield-icon,
     .application-icon,
@@ -77,6 +78,7 @@ html[data-theme="dark"] {
 :is(
     .activity-icon,
     .admin-account-section-icon,
+    .admin-account-status-icon,
     .admin-brand-icon,
     .admin-shield-icon,
     .application-icon,
