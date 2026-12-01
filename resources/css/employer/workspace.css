@@ -1246,10 +1246,6 @@ body.employer-workspace .employer-dashboard-welcome::after {
         margin-bottom: 14px;
         padding-bottom: 10px;
     }
-
-    .employer-workspace-toolbar-actions > time {
-        display: none;
-    }
 }
 
 /* Full-width workspace with navigation opened from the top toolbar. */
@@ -1299,7 +1295,6 @@ body.employer-messages-page .messages-main > .employer-workspace-toolbar {
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
-    gap: 9px;
     color: var(--employer-midnight);
     font-size: 16px;
     font-weight: 800;
@@ -1500,6 +1495,10 @@ html[data-theme="dark"]
     .employer-workspace-toolbar-start {
         gap: 10px;
     }
+    .employer-toolbar-brand > span,
+    .employer-workspace-toolbar-actions > time {
+        display: none;
+    }
 }
 
 @media (max-width: 560px) {
@@ -1529,10 +1528,6 @@ html[data-theme="dark"]
     .employer-navigation-menu > summary {
         min-height: 36px;
         padding-inline: 9px;
-    }
-
-    .employer-workspace-toolbar-actions > time {
-        display: none;
     }
 }
 
