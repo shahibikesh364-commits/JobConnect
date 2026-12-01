@@ -11,13 +11,15 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
-    @vite(['resources/css/admin.css', 'resources/css/notifications.css', 'resources/css/admin-notifications.css', 'resources/css/admin-employer-profile.css'])
+    @vite([
+        'resources/css/admin.css',
+        'resources/css/notifications.css',
+    ])
     @vite('resources/js/app.js')
 </head>
 
 <body class="admin-page">
-    <div class="admin-shell" x-data="{ mobileMenuOpen: false }"
-        @keydown.escape.window="mobileMenuOpen = false">
+    <div class="admin-shell" x-data="{ mobileMenuOpen: false }" @keydown.escape.window="mobileMenuOpen = false">
         {{-- Full-Width Horizontal Administration Header --}}
         <header class="admin-top-header">
             {{-- Main Header Bar (Branding & Controls) --}}
@@ -88,7 +90,8 @@
                                 @csrf
                                 <button type="submit" class="admin-account-dropdown-logout">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
                                         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
                                         <polyline points="16 17 21 12 16 7" />
                                         <line x1="21" x2="9" y1="12" y2="12" />
@@ -101,14 +104,12 @@
                 </div>
             </div>
 
-            <button type="button" class="admin-mobile-menu-backdrop" x-show="mobileMenuOpen"
-                x-transition.opacity @click="mobileMenuOpen = false" aria-label="Close navigation menu"
-                tabindex="-1" x-cloak></button>
+            <button type="button" class="admin-mobile-menu-backdrop" x-show="mobileMenuOpen" x-transition.opacity
+                @click="mobileMenuOpen = false" aria-label="Close navigation menu" tabindex="-1" x-cloak></button>
 
             {{-- Desktop navigation bar and mobile side drawer --}}
             <nav id="admin-mobile-navigation" class="admin-horizontal-nav"
-                :class="{ 'mobile-expanded': mobileMenuOpen }"
-                aria-label="Administration Links">
+                :class="{ 'mobile-expanded': mobileMenuOpen }" aria-label="Administration Links">
                 <div class="admin-nav-wrapper">
                     <div class="admin-nav-items">
                         <a class="admin-nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"
