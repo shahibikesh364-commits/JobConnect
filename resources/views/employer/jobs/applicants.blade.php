@@ -9,7 +9,7 @@
     <title>Applicants - {{ $job->title }} | JobConnect</title>
     @vite([
         'resources/css/jobs/management.css',
-        'resources/css/employer/applicants.css',
+        'resources/css/employer/jobs.css',
         'resources/css/employer/sidebar.css',
         'resources/css/employer/workspace.css',
         'resources/css/notifications.css',
