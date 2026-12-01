@@ -27,7 +27,6 @@ export default defineConfig({
                 "resources/css/registration.css",
                 "resources/css/employer/dashboard.css",
                 "resources/css/employer/jobs.css",
-                "resources/css/employer/job-details.css",
                 "resources/css/employer/sidebar.css",
                 "resources/css/employer/workspace.css",
                 "resources/css/employer/settings.css",
