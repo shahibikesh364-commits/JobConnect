@@ -7,9 +7,9 @@
     <x-favicon />
     <title>{{ $companyName }} - JobConnect</title>
     @if ($isOwner)
-        @vite(['resources/css/jobs/management.css', 'resources/css/employer/sidebar.css', 'resources/css/employer/workspace.css', 'resources/css/job-seeker-features.css', 'resources/css/notifications.css', 'resources/js/app.js'])
+        @vite(['resources/css/jobs/management.css', 'resources/css/employer/sidebar.css', 'resources/css/employer/workspace.css', 'resources/css/job-seeker/features.css', 'resources/css/shared/notifications.css', 'resources/js/app.js'])
     @else
-        @vite(['resources/css/job-seeker-features.css', 'resources/css/notifications.css', 'resources/js/app.js'])
+        @vite(['resources/css/job-seeker/features.css', 'resources/css/shared/notifications.css', 'resources/js/app.js'])
     @endif
 </head>
 <body class="{{ $isOwner ? 'employer-workspace company-profile-employer-page' : 'job-feature-page company-profile-page' }}">
