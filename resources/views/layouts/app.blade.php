@@ -18,7 +18,7 @@
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/css/profile.css', 'resources/views/components/footers/footer.css'])
+        @vite(['resources/css/shared/app.css', 'resources/js/app.js', 'resources/css/profile/profile.css', 'resources/views/components/footers/footer.css'])
         @if (auth()->user()?->isEmployer())
             @vite(['resources/css/employer/sidebar.css', 'resources/css/employer/workspace.css'])
         @endif
