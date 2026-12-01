@@ -11,7 +11,7 @@
 
     <title>{{ $job->title }} - {{ $job->company_name }} | JobConnect</title>
 
-    @vite(['resources/css/jobs/show.css', 'resources/css/notifications.css'])
+    @vite(['resources/css/jobs/show.css', 'resources/css/shared/notifications.css'])
 </head>
 
 <body>
