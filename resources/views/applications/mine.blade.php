@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <x-favicon />
     <title>My Applications - JobConnect</title>
-    @vite(['resources/css/jobs/management.css', 'resources/css/notifications.css', 'resources/js/app.js'])
+    @vite(['resources/css/jobs/management.css', 'resources/css/shared/notifications.css', 'resources/js/app.js'])
 </head>
 
 <body class="application-page">
