@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <x-favicon />
     <title>{{ auth()->user()->isEmployer() ? 'Candidate Communications' : 'Your Conversations' }} - JobConnect</title>
-    @vite(['resources/css/job-seeker-sidebar.css', 'resources/css/employer/sidebar.css', 'resources/css/notifications.css', 'resources/css/messages.css', 'resources/js/app.js'])
+    @vite(['resources/css/job-seeker/sidebar.css', 'resources/css/employer/sidebar.css', 'resources/css/shared/notifications.css', 'resources/css/messages/base.css', 'resources/js/app.js'])
     @if (auth()->user()->isEmployer())
         @vite(['resources/css/messages/employer.css', 'resources/css/employer/workspace.css'])
     @else
