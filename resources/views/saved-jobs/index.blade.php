@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <x-favicon />
     <title>Saved Jobs - JobConnect</title>
-    @vite(['resources/css/saved-jobs.css', 'resources/css/notifications.css', 'resources/js/app.js', 'resources/js/saved-jobs.js'])
+    @vite(['resources/css/jobs/index.css', 'resources/css/notifications.css', 'resources/js/app.js', 'resources/js/saved-jobs.js'])
 </head>
 
 <body class="saved-jobs-page jobs-list-page">
