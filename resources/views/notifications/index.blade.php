@@ -7,7 +7,7 @@
     <x-favicon />
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Notifications | JobConnect</title>
-    @vite(['resources/css/notifications.css', 'resources/js/app.js'])
+    @vite(['resources/css/shared/notifications.css', 'resources/js/app.js'])
     @if (auth()->user()->isEmployer())
         @vite(['resources/css/employer/sidebar.css', 'resources/css/employer/workspace.css'])
     @endif
