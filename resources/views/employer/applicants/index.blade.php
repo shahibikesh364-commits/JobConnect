@@ -9,7 +9,7 @@
 
     <title>Applicants - JobConnect</title>
 
-    @vite(['resources/css/employer/applicants.css', 'resources/css/employer/sidebar.css', 'resources/css/employer/workspace.css', 'resources/css/notifications.css', 'resources/js/app.js'])
+    @vite(['resources/css/employer/jobs.css', 'resources/css/employer/sidebar.css', 'resources/css/employer/workspace.css', 'resources/css/notifications.css', 'resources/js/app.js'])
 </head>
 
 <body class="employer-workspace">
