@@ -2579,12 +2579,6 @@ html[data-theme="dark"] body.employer-messages-page::before {
         flex-basis: 36px;
     }
 
-    .employer-toolbar-branding-group > .employer-mobile-drawer-button {
-        width: 36px;
-        height: 36px;
-        flex-basis: 36px;
-    }
-
     .employer-toolbar-brand {
         gap: 6px;
     }
