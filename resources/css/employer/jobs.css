@@ -185,12 +185,6 @@
     flex: 1;
 }
 
-.employer-listing-title-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
 
 .employer-listing-title-row h3 {
     margin: 0;
@@ -446,9 +440,6 @@
     margin-left: auto;
 }
 
-.employer-listing-actions form {
-    margin: 0;
-}
 
 .employer-listing-actions .employer-action-primary {
     min-height: 34px;
