@@ -318,11 +318,6 @@ body.employer-workspace .employer-stat {
     box-shadow: var(--employer-shadow);
 }
 
-body.employer-workspace .employer-dashboard-stat-new {
-    border-color: #cbd8ff;
-    background: linear-gradient(145deg, #fff, #f4f6ff);
-}
-
 body.employer-workspace .employer-dashboard-stat-icon.listings,
 body.employer-workspace .employer-dashboard-stat-icon.open,
 body.employer-workspace .employer-dashboard-stat-icon.applications,
@@ -1494,10 +1489,6 @@ html[data-theme="dark"]
     }
     .employer-workspace-toolbar-start {
         gap: 10px;
-    }
-    .employer-toolbar-brand > span,
-    .employer-workspace-toolbar-actions > time {
-        display: none;
     }
 }
 
