@@ -1,0 +1,221 @@
+@import "../job-seeker/sidebar.css";
+@import "./notifications.css";
+@import "../../views/components/footers/footer.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.job-seeker-profile-shell {
+    display: flex;
+    min-height: 100vh;
+    background: #f3f6fa;
+}
+
+.job-seeker-profile-main {
+    min-width: 0;
+    flex: 1;
+}
+
+html[data-theme="dark"] .job-seeker-profile-shell {
+    background: #171d29;
+}
+html[data-theme="dark"] .job-seeker-profile-header {
+    background: #222938;
+    color: #edf0f8;
+}
+html[data-theme="dark"] .job-seeker-profile-main > main {
+    color: #edf0f8;
+}
+html[data-theme="dark"] .job-seeker-profile-main > main > div,
+html[data-theme="dark"] .job-seeker-profile-main > main section {
+    border-color: #343b4b;
+    background-color: #222938;
+    color: #edf0f8;
+}
+html[data-theme="dark"] .job-seeker-profile-main input,
+html[data-theme="dark"] .job-seeker-profile-main select,
+html[data-theme="dark"] .job-seeker-profile-main textarea {
+    border-color: #465064;
+    background: #1b2230;
+    color: #edf0f8;
+}
+html[data-theme="dark"] .job-seeker-profile-main label {
+    color: #d7dce7;
+}
+html[data-theme="dark"] .job-seeker-profile-main h1,
+html[data-theme="dark"] .job-seeker-profile-main h2,
+html[data-theme="dark"] .job-seeker-profile-main h3,
+html[data-theme="dark"] .job-seeker-profile-main p {
+    color: #edf0f8;
+}
+html[data-theme="dark"] .guest-theme-toggle {
+    border-color: #343b4b;
+    background: #222938;
+    color: #edf0f8;
+}
+.guest-theme-control {
+    position: fixed;
+    z-index: 20;
+    top: 18px;
+    right: 20px;
+}
+html[data-theme="dark"] body:has(.guest-theme-toggle) {
+    background: #171d29;
+    color: #edf0f8;
+}
+html[data-theme="dark"] body:has(.guest-theme-toggle) .bg-white {
+    background-color: #222938;
+    color: #edf0f8;
+}
+html[data-theme="dark"] body:has(.guest-theme-toggle) input {
+    border-color: #465064;
+    background-color: #1b2230;
+    color: #edf0f8;
+}
+
+.job-seeker-profile-header {
+    display: flex;
+    min-height: 66px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px clamp(18px, 3vw, 42px);
+    border-bottom: 1px solid #e3e7ed;
+    background: #fff;
+    color: #20283a;
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 4.5rem;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #4f46e5;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.password-toggle:focus-visible {
+    border-radius: 0.25rem;
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+}
+
+.guest-brand-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.guest-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #20283a;
+    font-size: 20px;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+}
+
+.login-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 1rem;
+}
+
+.login-forgot-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 4px;
+    white-space: nowrap;
+}
+
+.login-submit {
+    min-height: 42px;
+    justify-content: center;
+    margin-left: 0;
+    white-space: nowrap;
+}
+
+.login-register-prompt {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding-top: 15px;
+    margin-top: 15px;
+    border-top: 1px solid #e5e7eb;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.login-register-prompt a {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    padding: 0 4px;
+}
+
+@media (max-width: 760px) {
+    .job-seeker-profile-shell {
+        display: block;
+    }
+    .job-seeker-profile-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 14px 18px;
+    }
+    .profile-header-actions {
+        margin-left: auto;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .job-seeker-profile-header {
+        gap: 10px;
+        padding: 12px;
+    }
+    .profile-header-main {
+        flex: 1 1 100%;
+    }
+    .profile-header-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    .login-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+        gap: 8px;
+    }
+
+    .login-forgot-link {
+        justify-content: center;
+    }
+
+    .login-submit {
+        width: 100%;
+    }
+}
+
+@media (min-width: 1800px) {
+    .max-w-7xl {
+        max-width: min(92vw, 3200px);
+    }
+}
+
