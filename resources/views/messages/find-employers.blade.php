@@ -9,7 +9,7 @@
 
     <title>Find Employers - JobConnect</title>
 
-    @vite(['resources/css/job-seeker-sidebar.css', 'resources/css/messages.css', 'resources/css/messages/job-seeker.css', 'resources/js/app.js'])
+    @vite(['resources/css/job-seeker/sidebar.css', 'resources/css/messages/base.css', 'resources/css/messages/job-seeker.css', 'resources/js/app.js'])
 </head>
 
 <body class="messages-page job-seeker-messages-page">
