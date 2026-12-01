@@ -1,6 +1,6 @@
 <x-guest-layout>
     @push('styles')
-        @vite('resources/css/registration.css')
+        @vite('resources/css/auth/registration.css')
     @endpush
 
     <form class="registration-form" method="POST" action="{{ route('register') }}">
