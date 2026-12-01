@@ -9,7 +9,7 @@
 
     <title>New Conversation - JobConnect</title>
 
-    @vite(['resources/css/employer/sidebar.css', 'resources/css/notifications.css', 'resources/css/messages.css', 'resources/css/messages/employer.css', 'resources/css/employer/workspace.css', 'resources/js/app.js'])
+    @vite(['resources/css/employer/sidebar.css', 'resources/css/shared/notifications.css', 'resources/css/messages/base.css', 'resources/css/messages/employer.css', 'resources/css/employer/workspace.css', 'resources/js/app.js'])
 </head>
 
 <body class="messages-page employer-messages-page employer-workspace">
