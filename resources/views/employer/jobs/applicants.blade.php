@@ -12,7 +12,7 @@
         'resources/css/employer/jobs.css',
         'resources/css/employer/sidebar.css',
         'resources/css/employer/workspace.css',
-        'resources/css/notifications.css',
+        'resources/css/shared/notifications.css',
         'resources/js/app.js',
     ])
 </head>
