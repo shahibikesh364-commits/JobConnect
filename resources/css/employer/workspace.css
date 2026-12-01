@@ -128,45 +128,6 @@ body.employer-messages-page .employer-workspace-toolbar {
     background: transparent;
 }
 
-.employer-workspace-toolbar-context {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    gap: 11px;
-}
-
-.employer-workspace-toolbar-icon {
-    display: grid;
-    width: 36px;
-    height: 36px;
-    flex: 0 0 36px;
-    place-items: center;
-    border: 1px solid #dbeafe;
-    border-radius: 9px;
-    background: #eff6ff;
-    color: var(--employer-blue);
-    font-size: 19px;
-}
-
-.employer-workspace-toolbar-copy {
-    display: grid;
-    gap: 2px;
-}
-
-.employer-workspace-toolbar-copy > strong {
-    color: var(--employer-midnight);
-    font-size: 22px;
-    font-weight: 750;
-    letter-spacing: -0.035em;
-    white-space: nowrap;
-}
-
-.employer-workspace-toolbar-copy > span {
-    color: var(--employer-steel);
-    font-size: 12px;
-    white-space: nowrap;
-}
-
 .employer-workspace-toolbar-actions > time {
     display: inline-flex;
     align-items: center;
@@ -381,15 +342,6 @@ body.employer-workspace .job-editor-page > .management-header {
     border-radius: 14px;
     background: var(--employer-white);
     box-shadow: var(--employer-shadow);
-}
-
-html[data-theme="dark"]
-    body.employer-workspace
-    .job-editor-page
-    > .management-header {
-    border-color: #2b3a50;
-    background: #151f30;
-    box-shadow: none;
 }
 
 body.employer-workspace .employer-dashboard-welcome h1,
@@ -951,13 +903,6 @@ html[data-theme="dark"] body.employer-workspace .employer-toolbar-avatar {
 
 html[data-theme="dark"]
     body.employer-workspace
-    .employer-workspace-toolbar-icon {
-    border-color: #2b3a50;
-    background: #1a2540;
-}
-
-html[data-theme="dark"]
-    body.employer-workspace
     .employer-workspace-toolbar
     .theme-toggle {
     border-color: #2b3a50;
@@ -971,13 +916,6 @@ html[data-theme="dark"]
     .theme-toggle:hover {
     border-color: #2563eb;
     color: #93b4ff;
-}
-
-html[data-theme="dark"]
-    body.employer-workspace
-    .employer-workspace-toolbar-context
-    > time {
-    color: #a9b6c8;
 }
 
 html[data-theme="dark"]
@@ -1309,17 +1247,6 @@ body.employer-workspace .employer-dashboard-welcome::after {
         padding-bottom: 10px;
     }
 
-    .employer-workspace-toolbar-icon {
-        width: 32px;
-        height: 32px;
-        flex-basis: 32px;
-    }
-
-    .employer-workspace-toolbar-copy > strong {
-        font-size: 16px;
-    }
-
-    .employer-workspace-toolbar-copy > span,
     .employer-workspace-toolbar-actions > time {
         display: none;
     }
@@ -1523,8 +1450,6 @@ html[data-theme="dark"] .employer-navigation-panel nav a.is-active {
 
 body.employer-workspace .employer-workspace-toolbar,
 body.employer-messages-page .employer-workspace-toolbar {
-    position: sticky;
-    top: 12px;
     z-index: 50;
     width: auto;
     height: auto;
@@ -1543,11 +1468,6 @@ body.employer-messages-page .messages-main > .employer-workspace-toolbar {
     margin: 0 clamp(18px, 3vw, 48px) 20px;
 }
 
-.employer-workspace-toolbar-context {
-    padding-left: 16px;
-    border-left: 1px solid var(--employer-border);
-}
-
 html[data-theme="dark"] body.employer-workspace .employer-toolbar-brand {
     color: #e8eef7;
 }
@@ -1555,11 +1475,7 @@ html[data-theme="dark"] body.employer-workspace .employer-workspace-toolbar {
     border-color: #344154;
     background: #151f30;
 }
-html[data-theme="dark"]
-    body.employer-workspace
-    .employer-workspace-toolbar-context {
-    border-left-color: #344154;
-}
+
 html[data-theme="dark"]
     body.employer-workspace
     .employer-navigation-menu
@@ -1618,14 +1534,7 @@ html[data-theme="dark"]
         min-height: 36px;
         padding-inline: 9px;
     }
-    .employer-workspace-toolbar-context {
-        gap: 8px;
-        padding-left: 9px;
-    }
-    .employer-workspace-toolbar-copy > strong {
-        font-size: 15px;
-    }
-    .employer-workspace-toolbar-copy > span,
+
     .employer-workspace-toolbar-actions > time {
         display: none;
     }
@@ -2071,9 +1980,7 @@ html[data-theme="dark"]
         margin-top: 8px;
         border-top: 1px solid var(--employer-border);
     }
-}
 
-@media (max-width: 760px) {
     body.employer-workspace .employer-applicant-card {
         width: 100%;
         min-width: 0;
@@ -2216,11 +2123,9 @@ html[data-theme="dark"]
     }
 }
 
-/* Keep the mobile applicant workspace in normal document flow and compact. */
+/* Keep the mobile applicant workspace compact. */
 @media (max-width: 760px) {
     body.employer-workspace .employer-workspace-toolbar {
-        position: relative;
-        top: auto;
         z-index: 1;
     }
 
@@ -2365,7 +2270,9 @@ html[data-theme="dark"] body.employer-workspace::before {
 }
 
 html[data-theme="dark"] body.employer-workspace .employer-workspace-toolbar,
-html[data-theme="dark"] body.employer-messages-page .employer-workspace-toolbar {
+html[data-theme="dark"]
+    body.employer-messages-page
+    .employer-workspace-toolbar {
     background: #151f30;
 }
 
@@ -2377,7 +2284,9 @@ body.employer-messages-page > .employer-workspace-toolbar-slot {
     padding: 0;
 }
 
-body.employer-messages-page > .employer-workspace-toolbar-slot > .employer-workspace-toolbar {
+body.employer-messages-page
+    > .employer-workspace-toolbar-slot
+    > .employer-workspace-toolbar {
     position: fixed !important;
     z-index: 2147483647 !important;
     top: 12px;
@@ -2456,7 +2365,8 @@ html[data-theme="dark"] body.employer-messages-page::before {
         cursor: pointer;
     }
 
-    body:has(.employer-mobile-drawer-toggle:focus-visible) .employer-mobile-drawer-button {
+    body:has(.employer-mobile-drawer-toggle:focus-visible)
+        .employer-mobile-drawer-button {
         outline: 3px solid rgb(37 99 235 / 28%);
         outline-offset: 2px;
     }
@@ -2471,7 +2381,9 @@ html[data-theme="dark"] body.employer-messages-page::before {
         background: rgb(15 23 42 / 44%);
         opacity: 0;
         pointer-events: none;
-        transition: opacity .22s ease, visibility .22s ease;
+        transition:
+            opacity 0.22s ease,
+            visibility 0.22s ease;
     }
 
     .employer-mobile-drawer {
@@ -2493,7 +2405,9 @@ html[data-theme="dark"] body.employer-messages-page::before {
         transform: translateX(-105%);
         visibility: hidden;
         pointer-events: none;
-        transition: transform .22s ease, visibility .22s ease;
+        transition:
+            transform 0.22s ease,
+            visibility 0.22s ease;
     }
 
     .employer-mobile-drawer-toggle:checked ~ .employer-mobile-drawer-backdrop {
@@ -2633,21 +2547,34 @@ html[data-theme="dark"] body.employer-messages-page::before {
     }
 
     body.employer-workspace .employer-workspace-toolbar-actions .theme-toggle,
-    body.employer-messages-page .employer-workspace-toolbar-actions .theme-toggle {
+    body.employer-messages-page
+        .employer-workspace-toolbar-actions
+        .theme-toggle {
         gap: 0;
         font-size: 0;
     }
 
-    body.employer-workspace .employer-workspace-toolbar-actions .theme-toggle [data-theme-label],
-    body.employer-messages-page .employer-workspace-toolbar-actions .theme-toggle [data-theme-label] {
+    body.employer-workspace
+        .employer-workspace-toolbar-actions
+        .theme-toggle
+        [data-theme-label],
+    body.employer-messages-page
+        .employer-workspace-toolbar-actions
+        .theme-toggle
+        [data-theme-label] {
         display: none !important;
     }
 
-    body.employer-workspace .employer-workspace-toolbar-actions .theme-toggle [data-theme-icon],
-    body.employer-messages-page .employer-workspace-toolbar-actions .theme-toggle [data-theme-icon] {
+    body.employer-workspace
+        .employer-workspace-toolbar-actions
+        .theme-toggle
+        [data-theme-icon],
+    body.employer-messages-page
+        .employer-workspace-toolbar-actions
+        .theme-toggle
+        [data-theme-icon] {
         font-size: 16px;
     }
-
 }
 
 @media (max-width: 380px) {
@@ -2728,14 +2655,16 @@ html[data-theme="dark"] .employer-mobile-drawer-links a.is-active {
 }
 
 @media (max-width: 680px) {
-    body.employer-messages-page.messages-inbox-page > .employer-workspace-toolbar-slot {
+    body.employer-messages-page.messages-inbox-page
+        > .employer-workspace-toolbar-slot {
         height: 80px;
         flex: 0 0 80px;
     }
 
-    body.employer-messages-page.messages-inbox-page .messages-main > .messages-container {
+    body.employer-messages-page.messages-inbox-page
+        .messages-main
+        > .messages-container {
         margin-top: 0;
         padding-top: 8px;
     }
 }
-
