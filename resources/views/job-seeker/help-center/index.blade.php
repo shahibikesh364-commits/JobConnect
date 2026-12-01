@@ -7,7 +7,7 @@
     <x-favicon />
     <title>Help Center - JobConnect</title>
 
-    @vite(['resources/css/job-seeker-sidebar.css', 'resources/css/notifications.css', 'resources/css/help-center.css'])
+    @vite(['resources/css/job-seeker/sidebar.css', 'resources/css/shared/notifications.css', 'resources/css/job-seeker/help-center.css'])
     @vite('resources/js/app.js')
 </head>
 
