@@ -120,10 +120,6 @@
     border-bottom: none;
 }
 
-.conversation-card:hover {
-    background: #f8faff;
-}
-
 .conversation-avatar {
     width: 48px;
     height: 48px;
@@ -867,9 +863,6 @@
     gap: 14px;
     padding: 18px 22px;
     border-bottom-color: var(--messages-line);
-}
-.conversation-card:hover {
-    background: #f8f9ff;
 }
 .conversation-card.has-unread {
     background: #fafaff;
@@ -2469,9 +2462,6 @@ html[data-theme="dark"] .conversation-type-label {
     position: relative;
 }
 
-.conversation-card:last-child {
-    border-bottom: none;
-}
 
 .conversation-card:hover {
     background: #f8faff;
