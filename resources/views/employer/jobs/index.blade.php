@@ -4,7 +4,7 @@
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <x-favicon /><meta name="csrf-token" content="{{ csrf_token() }}">
     <title>My Job Listings - JobConnect</title>
-    @vite(['resources/css/employer/jobs.css', 'resources/css/employer/sidebar.css', 'resources/css/employer/workspace.css', 'resources/css/notifications.css', 'resources/js/app.js', 'resources/js/employer-jobs.js'])
+    @vite(['resources/css/employer/jobs.css', 'resources/css/employer/sidebar.css', 'resources/css/employer/workspace.css', 'resources/css/shared/notifications.css', 'resources/js/app.js', 'resources/js/employer-jobs.js'])
 </head>
 <body class="employer-workspace">
 <main class="employer-page-shell">
