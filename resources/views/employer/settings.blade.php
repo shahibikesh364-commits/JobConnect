@@ -7,7 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <x-favicon />
     <title>Employer Settings - JobConnect</title>
-    @vite(['resources/css/jobs/management.css', 'resources/css/employer/sidebar.css', 'resources/css/employer/workspace.css', 'resources/css/employer/settings.css', 'resources/css/notifications.css', 'resources/js/app.js', 'resources/js/employer-settings.js'])
+    @vite(['resources/css/jobs/management.css', 'resources/css/employer/sidebar.css', 'resources/css/employer/workspace.css', 'resources/css/employer/settings.css', 'resources/css/shared/notifications.css', 'resources/js/app.js', 'resources/js/employer-settings.js'])
 </head>
 
 <body class="employer-workspace employer-settings-layout">
