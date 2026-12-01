@@ -562,14 +562,6 @@ html[data-theme="dark"]
     }
 }
 /* New Conversation button */
-.messages-heading-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
 .new-conversation-main-button {
     display: inline-flex;
     min-height: 40px;

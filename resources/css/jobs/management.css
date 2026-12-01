@@ -2745,7 +2745,6 @@ html[data-theme="dark"] body.employer-workspace .employer-account form button { 
 }
 
 @media (max-width: 760px) {
-    .application-shell { display: block; }
     .application-topbar { flex-wrap: wrap; }
     .application-heading { align-items: flex-start; flex-wrap: wrap; min-height: 0; padding: 22px 18px; border-radius: 15px; }
     .application-heading::before { right: -70px; width: 180px; height: 84px; }
