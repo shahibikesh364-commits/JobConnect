@@ -7,7 +7,7 @@
     <x-favicon />
     <title>{{ $feature['title'] }} - JobConnect</title>
 
-    @vite(['resources/css/job-seeker-features.css', 'resources/css/notifications.css', 'resources/js/app.js'])
+    @vite(['resources/css/job-seeker/features.css', 'resources/css/shared/notifications.css', 'resources/js/app.js'])
 </head>
 
 <body class="job-feature-page">
