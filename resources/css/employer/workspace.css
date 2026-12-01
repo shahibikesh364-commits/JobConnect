@@ -1250,10 +1250,6 @@ body.employer-workspace .employer-dashboard-welcome::after {
     .employer-workspace-toolbar-actions > time {
         display: none;
     }
-
-    .employer-workspace-toolbar-actions {
-        gap: 7px;
-    }
 }
 
 /* Full-width workspace with navigation opened from the top toolbar. */
@@ -1537,9 +1533,6 @@ html[data-theme="dark"]
 
     .employer-workspace-toolbar-actions > time {
         display: none;
-    }
-    .employer-workspace-toolbar-actions {
-        gap: 6px;
     }
 }
 
