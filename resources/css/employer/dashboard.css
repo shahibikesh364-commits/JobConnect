@@ -38,10 +38,10 @@ body.employer-workspace .employer-dashboard-section-toolbar {
 }
 
 body.employer-workspace .employer-dashboard-section-copy > span {
-    color: #2563EB;
+    color: #2563eb;
     font-size: 11.2px;
     font-weight: 800;
-    letter-spacing: .12em;
+    letter-spacing: 0.12em;
 }
 
 body.employer-workspace .employer-dashboard-section-copy h2 {
@@ -49,7 +49,7 @@ body.employer-workspace .employer-dashboard-section-copy h2 {
     color: #172033;
     font-size: 22.4px;
     font-weight: 750;
-    letter-spacing: -.025em;
+    letter-spacing: -0.025em;
 }
 
 body.employer-workspace .employer-dashboard-section-copy p {
@@ -95,8 +95,18 @@ body.employer-workspace .employer-dashboard-range-form {
     font-weight: 650;
 }
 
-html[data-theme="dark"] body.employer-workspace .employer-dashboard-section-copy h2 { color: #e8eef7; }
-html[data-theme="dark"] body.employer-workspace .employer-dashboard-section-copy p { color: #a9b6c8; }
+html[data-theme="dark"]
+    body.employer-workspace
+    .employer-dashboard-section-copy
+    h2 {
+    color: #e8eef7;
+}
+html[data-theme="dark"]
+    body.employer-workspace
+    .employer-dashboard-section-copy
+    p {
+    color: #a9b6c8;
+}
 
 body.employer-workspace .employer-dashboard-range-form select,
 body.employer-workspace .employer-dashboard-range-submit {
@@ -1191,8 +1201,15 @@ html[data-theme="dark"]
 }
 
 @media (max-width: 760px) {
-    body.employer-workspace .employer-dashboard-section-toolbar { align-items: flex-start; flex-direction: column; gap: 10px; }
-    body.employer-workspace .employer-dashboard-range-form { width: 100%; justify-content: flex-start; }
+    body.employer-workspace .employer-dashboard-section-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+    body.employer-workspace .employer-dashboard-range-form {
+        width: 100%;
+        justify-content: flex-start;
+    }
 }
 
 @media (max-width: 1000px) {
@@ -1500,7 +1517,7 @@ body.employer-workspace .job-feature-topbar {
 
 body.employer-workspace .job-feature-topbar-actions {
     display: flex;
-    align-item: center;
+    align-items: center;
     justify-content: flex-end;
     gap: 0.75rem;
 }
