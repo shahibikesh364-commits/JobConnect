@@ -1,4 +1,4 @@
-@extends('admin.layout')
+@extends('admin.layouts.layout')
 @section('title', 'Manage Applications')
 @section('page_title', 'Applications')
 @section('content')
