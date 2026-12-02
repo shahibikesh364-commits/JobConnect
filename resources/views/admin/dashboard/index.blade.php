@@ -1,4 +1,4 @@
-@extends('admin.layout')
+@extends('admin.layouts.layout')
 
 @section('title', 'Platform Intelligence & Overview')
 @section('page_title', 'System Dashboard')
