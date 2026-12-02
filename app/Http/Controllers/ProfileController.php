@@ -22,7 +22,7 @@ class ProfileController extends Controller
             return redirect()->route('job-seeker.profile.show');
         }
         if ($request->user()->isAdmin()) {
-            return view('admin.profile', [
+            return view('admin.account.profile', [
                 'user' => $request->user(),
             ]);
         }
@@ -42,7 +42,7 @@ class ProfileController extends Controller
             return view('employer.settings', compact('user'));
         }
         if ($user->isAdmin()) {
-            return view('admin.profile', compact('user'));
+            return view('admin.account.profile', compact('user'));
         }
 
         return view('profile.edit', compact('user'));
