@@ -93,4 +93,4 @@
         </table>
     </div>
 </div>
-@include('admin.pagination', ['paginator' => $users])
+@include('admin.partials.pagination', ['paginator' => $users])
