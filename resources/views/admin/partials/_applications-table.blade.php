@@ -51,4 +51,4 @@
         </table>
     </div>
 </div>
-@include('admin.pagination', ['paginator' => $applications])
+@include('admin.partials.pagination', ['paginator' => $applications])
