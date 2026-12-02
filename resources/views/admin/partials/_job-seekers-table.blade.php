@@ -130,4 +130,4 @@
     </div>
 </div>
 
-@include('admin.pagination', ['paginator' => $jobSeekers])
+@include('admin.partials.pagination', ['paginator' => $jobSeekers])
