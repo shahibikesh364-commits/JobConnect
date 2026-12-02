@@ -26,13 +26,28 @@ class ProfileController extends Controller
 
         $completion = $user->profileCompletion();
 
+        $applicationsCount = $user->applications()->count();
+        $interviewsCount = $user->applications()
+            ->whereIn('status', ['interview', 'shortlisted'])
+            ->count();
+        $savedJobsCount = $user->savedJobs()->count();
+        $recentApplications = $user->applications()
+            ->with('job:id,title,company_name,location,job_type')
+            ->latest()
+            ->take(3)
+            ->get();
+
         return view('job-seeker.profile.show', compact(
             'user',
             'profile',
             'education',
             'workExperiences',
             'skills',
-            'completion'
+            'completion',
+            'applicationsCount',
+            'interviewsCount',
+            'savedJobsCount',
+            'recentApplications'
         ));
     }
 
