@@ -1,4 +1,4 @@
-@extends('admin.layout')
+@extends('admin.layouts.layout')
 
 @section('title', 'Manage Job Seekers')
 @section('page_title', 'Job Seekers')
