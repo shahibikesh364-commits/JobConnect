@@ -1,4 +1,4 @@
-@extends('admin.layout')
+@extends('admin.layouts.layout')
 
 @section('title', 'Admin Account Settings')
 @section('page_title', 'Account Settings')
