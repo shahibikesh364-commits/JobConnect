@@ -39,7 +39,7 @@ class AdminManagementController extends Controller
             return view('admin.partials._users-table', compact('users'))->render();
         }
 
-        return view('admin.users', compact('users'));
+        return view('admin.users.index', compact('users'));
     }
 
     public function employers(Request $request): View
@@ -82,7 +82,7 @@ class AdminManagementController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        return view('admin.employers', compact('employers'));
+        return view('admin.employers.index', compact('employers'));
     }
     public function jobSeekers(Request $request): View|JsonResponse
     {
@@ -108,7 +108,7 @@ class AdminManagementController extends Controller
             ]);
         }
 
-        return view('admin.job-seekers', compact('jobSeekers'));
+        return view('admin.job-seekers.index', compact('jobSeekers'));
     }
 
     public function updateUserRole(Request $request, User $user): RedirectResponse|JsonResponse
@@ -195,7 +195,7 @@ class AdminManagementController extends Controller
             return view('admin.partials._jobs-table', compact('jobs'))->render();
         }
 
-        return view('admin.jobs', compact('jobs', 'jobSummary'));
+        return view('admin.jobs.index', compact('jobs', 'jobSummary'));
     }
 
     public function updateJobStatus(Request $request, JobListing $job): RedirectResponse|JsonResponse
@@ -256,7 +256,7 @@ class AdminManagementController extends Controller
             return view('admin.partials._applications-table', compact('applications'))->render();
         }
 
-        return view('admin.applications', compact('applications'));
+        return view('admin.applications.index', compact('applications'));
     }
 
     public function updateApplicationStatus(Request $request, JobApplication $application): RedirectResponse|JsonResponse
