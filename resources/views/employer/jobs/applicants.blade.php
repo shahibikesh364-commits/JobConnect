@@ -51,7 +51,9 @@
         @endif
 
         {{-- Interactive Pipeline Stats Strip --}}
-        @php($currentFilterStatus = request('status'))
+        @php
+            $currentFilterStatus = request('status');
+        @endphp
         <section class="employer-stats applicant-stats" aria-label="Application status overview">
             <a href="{{ route('employer.jobs.applicants', array_filter(['job' => $job, 'search' => request('search')])) }}"
                class="employer-stat stat-clickable {{ empty($currentFilterStatus) ? 'is-active' : '' }}"
