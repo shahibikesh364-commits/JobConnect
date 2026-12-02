@@ -1,4 +1,4 @@
-@extends('admin.layout')
+@extends('admin.layouts.layout')
 @section('title', 'Manage Employers')
 @section('page_title', 'Employers')
 @section('content')
@@ -96,6 +96,6 @@
         </div>
     </div>
 
-    @include('admin.pagination', ['paginator' => $employers])
+    @include('admin.partials.pagination', ['paginator' => $employers])
 
 @endsection
