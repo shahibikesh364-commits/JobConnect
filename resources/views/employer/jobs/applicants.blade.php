@@ -185,7 +185,13 @@
                             <x-user-avatar :user="$applicant" class="employer-candidate-avatar" />
                             <div class="candidate-text-block">
                                 <div class="candidate-name-row">
-                                    <h3 class="candidate-name">{{ $applicant?->name ?? 'Candidate account unavailable' }}</h3>
+                                    <h3 class="candidate-name">
+                                        @if ($applicant)
+                                            <a class="candidate-profile-name-link" href="{{ route('employer.applicants.profile', $applicant) }}">{{ $applicant->name }}</a>
+                                        @else
+                                            Candidate account unavailable
+                                        @endif
+                                    </h3>
                                 </div>
 
                                 <p class="candidate-email">
@@ -269,7 +275,7 @@
 
                                 <div class="candidate-resume-and-date">
                                     @if ($profile?->resume_path)
-                                        <a href="{{ asset('storage/' . $profile->resume_path) }}"
+                                        <a href="{{ route('employer.applicants.resume', $applicant) }}"
                                            target="_blank"
                                            rel="noopener noreferrer"
                                            class="candidate-resume-btn"
@@ -315,6 +321,10 @@
 
                             <div class="actions-toolbar-row">
                                 @if ($applicant)
+                                    <a class="applicant-btn btn-profile" href="{{ route('employer.applicants.profile', $applicant) }}">
+                                        <span>View Profile</span>
+                                    </a>
+
                                     <a class="applicant-btn btn-message"
                                        href="{{ route('employer.messages.start-for-applicant', [$job, $applicant]) }}"
                                        title="Chat with {{ $applicant->name }}">
