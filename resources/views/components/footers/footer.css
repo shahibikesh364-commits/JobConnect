@@ -182,3 +182,58 @@
         max-width: 2800px;
     }
 }
+
+/* Keep the candidate profile footer close to its content and visually aligned. */
+body.employer-workspace:has(.employer-candidate-profile-page) .site-footer--employer {
+    padding: 28px clamp(22px, 4vw, 60px) 14px;
+    border-top-width: 1px;
+}
+
+body.employer-workspace:has(.employer-candidate-profile-page) .site-footer--employer .footer-container {
+    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(22px, 3vw, 42px);
+    max-width: 1320px;
+}
+
+body.employer-workspace:has(.employer-candidate-profile-page) .site-footer--employer .footer-brand h2 {
+    margin-bottom: 7px;
+}
+
+body.employer-workspace:has(.employer-candidate-profile-page) .site-footer--employer .footer-brand h3,
+body.employer-workspace:has(.employer-candidate-profile-page) .site-footer--employer .footer-column h3 {
+    margin-bottom: 3px;
+}
+
+body.employer-workspace:has(.employer-candidate-profile-page) .site-footer--employer .footer-column {
+    gap: 9px;
+}
+
+body.employer-workspace:has(.employer-candidate-profile-page) .site-footer--employer .footer-bottom {
+    max-width: 1320px;
+    margin-top: 18px;
+    padding-top: 11px;
+}
+
+@media (max-width: 900px) {
+    body.employer-workspace:has(.employer-candidate-profile-page) .site-footer--employer .footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 32px;
+    }
+}
+
+@media (max-width: 550px) {
+    body.employer-workspace:has(.employer-candidate-profile-page) .site-footer--employer {
+        padding: 26px 20px 14px;
+    }
+
+    body.employer-workspace:has(.employer-candidate-profile-page) .site-footer--employer .footer-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    body.employer-workspace:has(.employer-candidate-profile-page) .site-footer--employer .footer-bottom {
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
