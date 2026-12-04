@@ -2620,7 +2620,7 @@ html[data-theme="dark"]
     display: grid;
     grid-template-columns: minmax(0, 1fr) 350px;
     gap: 24px;
-    align-items: stretch;
+    align-items: start;
 }
 
 .pro-main-col,
@@ -2629,12 +2629,6 @@ html[data-theme="dark"]
     flex-direction: column;
     gap: 20px;
     min-width: 0;
-    height: 100%;
-}
-
-.pro-main-col > .pro-card:last-child,
-.pro-side-col > .pro-card:last-child {
-    flex: 1 1 auto;
 }
 
 /* Profile Cards */
@@ -3892,6 +3886,10 @@ html[data-theme="dark"] .pro-shortcut-item:hover {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
+}
+
+.pro-edit-grid-3.full {
+    grid-column: 1 / -1;
 }
 
 .pro-edit-file-row {
