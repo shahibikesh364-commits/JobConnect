@@ -471,6 +471,21 @@
                             </fieldset>
                         </div>
                     </section>
+
+                    <section class="pro-edit-card pro-edit-resume-tips" aria-labelledby="resume-tips-title">
+                        <div class="pro-edit-card-header">
+                            <div>
+                                <h2 id="resume-tips-title">Resume Tips</h2>
+                                <p>Small improvements that make your CV easier to review.</p>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>Tailor your resume to the role you want.</li>
+                            <li>Show achievements with clear results or numbers.</li>
+                            <li>Put your most relevant experience near the top.</li>
+                            <li>Use consistent dates and proofread before uploading.</li>
+                        </ul>
+                    </section>
                 </div>
             </div>
 
