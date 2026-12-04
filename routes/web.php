@@ -155,6 +155,14 @@ Route::middleware(['auth', 'role:employer'])
         Route::get('/applicants', [EmployerJobController::class, 'applicantsIndex'])
             ->name('applicants.index');
 
+        Route::get('/applicants/{applicant}/profile', [EmployerJobController::class, 'candidateProfile'])
+            ->whereNumber('applicant')
+            ->name('applicants.profile');
+
+        Route::get('/applicants/{applicant}/resume', [EmployerJobController::class, 'candidateResume'])
+            ->whereNumber('applicant')
+            ->name('applicants.resume');
+
         Route::get('/jobs', [EmployerJobController::class, 'index'])
             ->name('jobs.index');
 
