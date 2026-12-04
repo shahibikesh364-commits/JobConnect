@@ -29,6 +29,7 @@ export default defineConfig({
                 "resources/css/employer/jobs.css",
                 "resources/css/employer/sidebar.css",
                 "resources/css/employer/workspace.css",
+                "resources/css/employer/candidate-profile.css",
                 "resources/css/employer/settings.css",
                 "resources/views/components/footers/footer.css",
             ],
