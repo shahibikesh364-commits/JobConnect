@@ -238,6 +238,52 @@
                             </div>
                         </div>
                     </section>
+
+                    @php
+                        $profileChecklist = [
+                            ['label' => 'Contact details', 'tip' => 'Add a phone number and location.', 'complete' => filled($profile?->phone) && filled($profile?->address), 'target' => '#section-photo'],
+                            ['label' => 'Professional summary', 'tip' => 'Add a headline and short introduction.', 'complete' => filled($profile?->headline) && filled($profile?->about_me), 'target' => '#section-summary'],
+                            ['label' => 'Skills', 'tip' => 'List skills that match your target roles.', 'complete' => filled($skills), 'target' => '#section-links'],
+                            ['label' => 'Work experience', 'tip' => 'Add a role with its company name.', 'complete' => $workExperiences->isNotEmpty(), 'target' => '#section-experience'],
+                            ['label' => 'Education', 'tip' => 'Add a qualification and institution.', 'complete' => $education->isNotEmpty(), 'target' => '#section-education'],
+                            ['label' => 'Resume / CV', 'tip' => 'Upload a current PDF or Word resume.', 'complete' => filled($profile?->resume_path), 'target' => '#resume'],
+                        ];
+                    @endphp
+
+                    <section class="pro-edit-card pro-edit-checklist-card" aria-labelledby="profile-checklist-title">
+                        <div class="pro-edit-card-header">
+                            <div class="pro-edit-title-group">
+                                <span class="pro-edit-icon indigo" aria-hidden="true">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                                </span>
+                                <div>
+                                    <h2 id="profile-checklist-title">Profile Checklist</h2>
+                                    <p>Quick checks to help employers understand your background.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pro-edit-checklist-wrap">
+                            <table class="pro-edit-checklist-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Section</th>
+                                        <th scope="col">Helpful next step</th>
+                                        <th scope="col">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($profileChecklist as $item)
+                                        <tr>
+                                            <th scope="row"><a href="{{ $item['target'] }}">{{ $item['label'] }}</a></th>
+                                            <td>{{ $item['tip'] }}</td>
+                                            <td><span class="pro-edit-checklist-status {{ $item['complete'] ? 'is-complete' : '' }}">{{ $item['complete'] ? 'Added' : 'To add' }}</span></td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
                 </div>
 
                 {{-- Right Column: Work Experience & Education --}}
