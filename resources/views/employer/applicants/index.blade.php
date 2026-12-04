@@ -166,7 +166,13 @@
                             <div class="applicant-col-candidate">
                                 <x-user-avatar :user="$application->applicant" class="employer-candidate-avatar" />
                                 <div class="candidate-text-block">
-                                    <h3 class="candidate-name">{{ $application->applicant?->name ?? 'Candidate account unavailable' }}</h3>
+                                    <h3 class="candidate-name">
+                                        @if ($application->applicant)
+                                            <a class="candidate-profile-name-link" href="{{ route('employer.applicants.profile', $application->applicant) }}">{{ $application->applicant->name }}</a>
+                                        @else
+                                            Candidate account unavailable
+                                        @endif
+                                    </h3>
                                     <p class="candidate-email">
                                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                                         <span>{{ $application->applicant?->email ?? 'Email unavailable' }}</span>
@@ -211,6 +217,12 @@
                                 </div>
 
                                 <div class="actions-toolbar-row">
+                                @if ($application->applicant)
+                                    <a class="applicant-btn btn-profile" href="{{ route('employer.applicants.profile', $application->applicant) }}">
+                                        <span>View Profile</span>
+                                    </a>
+                                @endif
+
                                     @if ($application->job && $application->applicant)
                                         <a class="applicant-btn btn-message"
                                             href="{{ route('employer.messages.start-for-applicant', [$application->job, $application->applicant]) }}">
