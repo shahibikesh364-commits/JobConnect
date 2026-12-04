@@ -386,8 +386,25 @@ class EmployerJobController extends Controller
     public function candidateProfile(Request $request, int $applicant): View
     {
         $candidate = $this->findApplicantInEmployerWorkspace($request, $applicant);
+        $employerId = $request->user()->employerWorkspaceId();
+        $employerApplicationsQuery = $candidate->applications()
+            ->whereHas('job', fn ($query) => $query->where('employer_id', $employerId));
+        $employerApplicationCount = (clone $employerApplicationsQuery)->count();
+        $employerApplications = $employerApplicationsQuery
+            ->with('job:id,title')
+            ->latest()
+            ->limit(3)
+            ->get(['id', 'job_listing_id', 'status', 'created_at']);
+        $latestExperience = $candidate->workExperiences->sortByDesc('start_date')->first();
+        $latestEducation = $candidate->education->sortByDesc('graduation_year')->first();
 
-        return view('employer.applicants.profile', ['candidate' => $candidate]);
+        return view('employer.applicants.profile', compact(
+            'candidate',
+            'employerApplications',
+            'employerApplicationCount',
+            'latestExperience',
+            'latestEducation',
+        ));
     }
 
     public function candidateResume(Request $request, int $applicant)
@@ -402,7 +419,7 @@ class EmployerJobController extends Controller
             $resumePath,
             $profile->resume_original_name ?: basename($resumePath),
             ['X-Content-Type-Options' => 'nosniff'],
-            'inline',
+            $request->boolean('download') ? 'attachment' : 'inline',
         );
     }
 
@@ -413,7 +430,7 @@ class EmployerJobController extends Controller
             ->where('role', 'job_seeker')
             ->whereHas('applications.job', fn ($query) => $query->where('employer_id', $request->user()->employerWorkspaceId()))
             ->with([
-                'jobSeekerProfile:user_id,profile_photo,headline,address,about_me,career_objective,resume_path,resume_original_name,linkedin_url,github_url,portfolio_url',
+                'jobSeekerProfile:user_id,profile_photo,headline,address,about_me,career_objective,experience_level,preferred_job_type,resume_path,resume_original_name,linkedin_url,github_url,portfolio_url',
                 'skills:id,name,category',
                 'workExperiences:id,user_id,company_name,job_title,employment_type,start_date,end_date,currently_working,description',
                 'education:id,user_id,degree,institution,field_of_study,graduation_year,description',
