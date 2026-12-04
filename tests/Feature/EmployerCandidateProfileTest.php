@@ -36,7 +36,9 @@ class EmployerCandidateProfileTest extends TestCase
             'address' => 'Kathmandu, Nepal',
             'date_of_birth' => '1990-04-12',
             'headline' => 'Senior Product Designer',
-            'about_me' => 'Product designer focused on accessible experiences.',
+            'experience_level' => 'Senior level',
+            'preferred_job_type' => 'Remote',
+            'about_me' => str_repeat('Product designer focused on accessible experiences. ', 18),
             'career_objective' => 'Build useful tools for growing teams.',
             'profile_photo' => 'profile-photos/jordan.png',
             'resume_path' => 'resumes/jordan-cv.pdf',
@@ -58,6 +60,16 @@ class EmployerCandidateProfileTest extends TestCase
             'currently_working' => true,
             'description' => 'Led accessible product redesigns.',
         ]);
+        WorkExperience::create([
+            'user_id' => $candidate->id,
+            'company_name' => 'Creative Labs',
+            'job_title' => 'UX Designer',
+            'employment_type' => 'Contract',
+            'start_date' => '2018-03-01',
+            'end_date' => '2020-12-01',
+            'currently_working' => false,
+            'description' => 'Improved onboarding and research workflows.',
+        ]);
         Education::create([
             'user_id' => $candidate->id,
             'degree' => 'Bachelor of Design',
@@ -66,6 +78,13 @@ class EmployerCandidateProfileTest extends TestCase
             'graduation_year' => 2020,
             'description' => 'Graduated with honors.',
         ]);
+        Education::create([
+            'user_id' => $candidate->id,
+            'degree' => 'Certificate in Accessibility',
+            'institution' => 'Open Learning Institute',
+            'field_of_study' => 'Digital Accessibility',
+            'graduation_year' => 2022,
+        ]);
 
         $this->actingAs($employer)
             ->get(route('employer.applicants.profile', $candidate))
@@ -73,16 +92,28 @@ class EmployerCandidateProfileTest extends TestCase
             ->assertViewIs('employer.applicants.profile')
             ->assertSee('Jordan Candidate')
             ->assertSee('Senior Product Designer')
+            ->assertSee('Experience level')
+            ->assertSee('Senior level')
+            ->assertSee('Preferred work type')
+            ->assertSee('Remote')
+            ->assertSee('Key skills')
             ->assertSee('Kathmandu, Nepal')
-            ->assertSee('Product designer focused on accessible experiences.')
+            ->assertSee(str_repeat('Product designer focused on accessible experiences. ', 18))
             ->assertSee('Build useful tools for growing teams.')
             ->assertSee('Product Design')
             ->assertSee('Design Studio')
+            ->assertSee('Creative Labs')
             ->assertSee('City University')
+            ->assertSee('Open Learning Institute')
+            ->assertSee('Career Snapshot')
+            ->assertSee('Recent role')
+            ->assertSee('Qualifications')
             ->assertSee('LinkedIn')
             ->assertSee('GitHub')
             ->assertSee('Portfolio')
             ->assertSee('Jordan-CV.pdf')
+            ->assertSee('Application Activity')
+            ->assertSee('Submitted')
             ->assertDontSee('jordan-private@example.test')
             ->assertDontSee('+977-9800000000')
             ->assertDontSee('1990-04-12');
@@ -90,6 +121,11 @@ class EmployerCandidateProfileTest extends TestCase
         $this->actingAs($employer)
             ->get(route('employer.applicants.resume', $candidate))
             ->assertOk();
+
+        $this->actingAs($employer)
+            ->get(route('employer.applicants.resume', ['applicant' => $candidate->id, 'download' => 1]))
+            ->assertOk()
+            ->assertHeader('content-disposition', 'attachment; filename=Jordan-CV.pdf');
     }
 
     public function test_employer_cannot_view_a_candidate_who_has_not_applied_to_their_workspace(): void
@@ -146,6 +182,25 @@ class EmployerCandidateProfileTest extends TestCase
             ->assertSee('No skills have been added.')
             ->assertSee('No education has been added.')
             ->assertSee('No resume was shared with this application.');
+    }
+
+    public function test_short_about_and_missing_links_and_resume_render_without_empty_controls(): void
+    {
+        $employer = User::factory()->create(['role' => 'employer']);
+        $candidate = User::factory()->create(['role' => 'job_seeker', 'name' => 'Brief Candidate']);
+        $this->createJob($employer)->applications()->create(['user_id' => $candidate->id]);
+        JobSeekerProfile::create([
+            'user_id' => $candidate->id,
+            'about_me' => 'Short professional summary.',
+        ]);
+
+        $this->actingAs($employer)
+            ->get(route('employer.applicants.profile', $candidate))
+            ->assertOk()
+            ->assertSee('Short professional summary.')
+            ->assertSee('No professional links have been added.')
+            ->assertSee('No resume was shared with this application.')
+            ->assertDontSee('Download</a>');
     }
 
     public function test_applicant_lists_link_to_candidate_profiles_and_keep_existing_actions(): void
