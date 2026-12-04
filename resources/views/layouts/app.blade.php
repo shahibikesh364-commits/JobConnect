@@ -20,7 +20,7 @@
         <!-- Scripts -->
         @vite(['resources/css/shared/app.css', 'resources/js/app.js', 'resources/css/profile/profile.css', 'resources/views/components/footers/footer.css'])
         @if (auth()->user()?->isEmployer())
-            @vite(['resources/css/employer/sidebar.css', 'resources/css/employer/workspace.css'])
+            @vite(['resources/css/employer/sidebar.css', 'resources/css/employer/workspace.css', 'resources/css/employer/candidate-profile.css'])
         @endif
     </head>
 
