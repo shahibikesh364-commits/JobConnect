@@ -3873,7 +3873,7 @@ html[data-theme="dark"] .pro-shortcut-item:hover {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
-    align-items: start;
+    align-items: stretch;
 }
 
 .pro-edit-col {
@@ -3881,10 +3881,11 @@ html[data-theme="dark"] .pro-shortcut-item:hover {
     flex-direction: column;
     gap: 20px;
     min-width: 0;
+    height: 100%;
 }
 
 .pro-edit-col > .pro-edit-card:last-child {
-    flex: 0 0 auto;
+    flex: 1 1 auto;
 }
 
 .pro-edit-grid-3 {
@@ -4148,11 +4149,18 @@ html[data-theme="dark"] .pro-shortcut-item:hover {
 }
 
 .pro-edit-checklist-wrap {
+    flex: 1 1 auto;
     overflow-x: auto;
+}
+
+.pro-edit-checklist-card {
+    display: flex;
+    flex-direction: column;
 }
 
 .pro-edit-checklist-table {
     width: 100%;
+    height: 100%;
     border-collapse: collapse;
     table-layout: fixed;
     color: #475569;
@@ -4216,6 +4224,54 @@ html[data-theme="dark"] .pro-shortcut-item:hover {
 .pro-edit-checklist-status.is-complete {
     background: #ecfdf3;
     color: #027a48;
+}
+
+.pro-edit-resume-tips {
+    padding: 16px 20px;
+}
+
+.pro-edit-resume-tips .pro-edit-card-header {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.pro-edit-resume-tips .pro-edit-card-header h2 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pro-edit-resume-tips .pro-edit-card-header p {
+    margin: 3px 0 0;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.pro-edit-resume-tips ul {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    list-style: disc;
+    margin: 0;
+    padding-left: 17px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.pro-edit-resume-tips li::marker {
+    color: #2563eb;
+    font-size: 1.15em;
+}
+
+.pro-edit-resume-tips {
+    display: flex;
+    flex-direction: column;
+}
+
+.pro-edit-resume-tips li {
+    align-content: center;
 }
 
 .pro-edit-remove-pill {
@@ -4405,6 +4461,15 @@ html[data-theme="dark"] .pro-edit-checklist-table thead th {
 
 html[data-theme="dark"] .pro-edit-checklist-table tbody th a {
     color: #93c5fd;
+}
+
+html[data-theme="dark"] .pro-edit-resume-tips .pro-edit-card-header h2 {
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .pro-edit-resume-tips .pro-edit-card-header p,
+html[data-theme="dark"] .pro-edit-resume-tips ul {
+    color: #cbd5e1;
 }
 
 html[data-theme="dark"] .pro-edit-checklist-status {
