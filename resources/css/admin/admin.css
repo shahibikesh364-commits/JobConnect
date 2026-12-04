@@ -970,6 +970,51 @@ td small {
     table-layout: fixed;
 }
 
+.job-seekers-management-table th {
+    padding-right: 12px;
+    padding-left: 12px;
+    vertical-align: bottom;
+}
+
+.job-seekers-management-table td {
+    padding: 16px 12px;
+    line-height: 1.45;
+}
+
+.job-seekers-management-table .user-meta-cell {
+    min-width: 0;
+    gap: 10px;
+}
+
+.job-seekers-management-table .user-names {
+    min-width: 0;
+    gap: 3px;
+}
+
+.job-seekers-management-table .job-seeker-headline {
+    display: -webkit-box;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.job-seekers-management-table .table-location span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.job-seekers-management-table .job-seeker-actions-cell form {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0;
+}
+
+.job-seekers-management-table .job-seeker-actions-cell .small-button {
+    white-space: nowrap;
+}
+
 .table-location {
     display: flex;
     align-items: center;
