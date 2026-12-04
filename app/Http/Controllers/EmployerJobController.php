@@ -7,11 +7,13 @@ use App\Models\JobListing;
 use App\Models\JobListingView;
 use App\Models\Message;
 use App\Models\SavedJob;
+use App\Models\User;
 use App\Notifications\ApplicationStatusChanged;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -379,6 +381,44 @@ class EmployerJobController extends Controller
             ->count('job_listing_id');
 
         return view('employer.applicants.index', compact('applications', 'jobs', 'statusCounts', 'jobsWithApplicants'));
+    }
+
+    public function candidateProfile(Request $request, int $applicant): View
+    {
+        $candidate = $this->findApplicantInEmployerWorkspace($request, $applicant);
+
+        return view('employer.applicants.profile', ['candidate' => $candidate]);
+    }
+
+    public function candidateResume(Request $request, int $applicant)
+    {
+        $candidate = $this->findApplicantInEmployerWorkspace($request, $applicant);
+        $profile = $candidate->jobSeekerProfile;
+        $resumePath = $profile?->resume_path;
+
+        abort_unless($resumePath && Storage::disk('public')->exists($resumePath), 404);
+
+        return Storage::disk('public')->response(
+            $resumePath,
+            $profile->resume_original_name ?: basename($resumePath),
+            ['X-Content-Type-Options' => 'nosniff'],
+            'inline',
+        );
+    }
+
+    private function findApplicantInEmployerWorkspace(Request $request, int $applicant): User
+    {
+        return User::query()
+            ->select(['id', 'name'])
+            ->where('role', 'job_seeker')
+            ->whereHas('applications.job', fn ($query) => $query->where('employer_id', $request->user()->employerWorkspaceId()))
+            ->with([
+                'jobSeekerProfile:user_id,profile_photo,headline,address,about_me,career_objective,resume_path,resume_original_name,linkedin_url,github_url,portfolio_url',
+                'skills:id,name,category',
+                'workExperiences:id,user_id,company_name,job_title,employment_type,start_date,end_date,currently_working,description',
+                'education:id,user_id,degree,institution,field_of_study,graduation_year,description',
+            ])
+            ->findOrFail($applicant);
     }
 
     public function create(Request $request): View
